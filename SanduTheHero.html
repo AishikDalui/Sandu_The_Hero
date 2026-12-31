@@ -187,6 +187,61 @@ h2{font:39px/1 Race;margin:5px 0 20px}#close{float:right;font-size:27px}#stops{d
 .phone #toast{max-width:39vw}
 }
 
+
+#invitation,#parkBar,#parkNote,#parkAction,#parkKeys{position:absolute;color:#fff9e8;pointer-events:auto}
+#invitation{left:50%;bottom:max(3.4vh,env(safe-area-inset-bottom));transform:translateX(-50%);background:#092d26f5;padding:19px 26px 22px;border:1px solid #fff4;box-shadow:0 12px 40px #0005;border-radius:22px;width:min(530px,94vw);text-align:center}
+@keyframes showVisit{0%,27%{opacity:0}100%{opacity:1}}
+@media (prefers-reduced-motion:no-preference){#invitation:not([hidden]){animation:showVisit 1.05s ease-out}}
+.forestLabel{font:bold 10px Arial;letter-spacing:.14em;color:#ffde80}
+#visitTitle{font:bold clamp(18px,2.4vw,27px) Arial,sans-serif;margin:9px 0 4px}
+#invitation p{font:500 15px/1.4 Arial;margin:2px 0 17px}
+#invitation>div:last-child{display:flex;justify-content:center;gap:8px}
+#invitation button,#parkBar button,#parkAction{font:bold 13px Arial;min-height:44px;border-radius:13px;padding:10px 12px;background:#172a29;border:1px solid #ffffff40}
+#invitation button{flex:1;background:#ffffff12}
+#invitation #yesPark,#parkAction{background:#ffce39;color:#14251f;box-shadow:0 4px 20px #0002}
+#invitation kbd{font-size:10px;padding:3px;white-space:nowrap;display:inline-block}
+#parkTalk{max-width:min(345px,74vw);font-size:clamp(15px,1.8vw,22px);width:max-content;text-wrap:balance;z-index:3}
+#parkBar{top:calc(var(--gap) + 53px);left:var(--gap);display:flex;gap:5px;flex-wrap:wrap}
+#parkNote,#parkAction,#parkKeys{left:50%;transform:translateX(-50%);text-align:center}
+#parkNote{top:calc(var(--gap) + 77px);width:min(350px,38vw);font-size:13px;border:1px solid #fff2;background:#092b23ee;line-height:1.4;padding:11px 15px;border-radius:15px;pointer-events:none}
+#noteTitle{display:block;color:#ffda67;font-size:15px}
+#parkKeys{bottom:var(--gap);display:none;width:max-content;padding:11px 17px;background:#0a171deb;font-size:13px;border-radius:14px}
+#parkKeys b{color:var(--y)}
+#parkAction{bottom:calc(var(--gap) + 58px);font-size:15px}
+#parkMap{width:100%;display:block}
+#hud.strolling #nav{width:clamp(212px,22vw,330px)}
+#hud.bigPark.strolling #nav{width:min(77vw,560px);top:50%;left:50%;transform:translate(-50%,-50%);z-index:5}
+#visitPark{background:#184635;border:1px solid #ffcf4770}
+#hud.visiting :is(#help,#guide,#robCam,#recover,#full,#speed,#cam,#mobile),#hud.visiting:not(.strolling) :is(#nav,#loc,#tools){display:none}
+#hud.strolling #parkKeys{display:block}
+#hud.strolling #loc{background:#0a3028f0}
+#hud.strolling .small{visibility:hidden}
+.phone #hud.strolling #mobile{display:flex}
+.phone #hud.strolling #parkKeys,.phone #invitation kbd{display:none}
+.phone #hud.strolling .thumb .hot span,.phone #hud.strolling .thumb .brake span{font-size:0}
+.phone #hud.strolling .thumb .hot span:after{content:"Walk";font-size:10px}
+.phone #hud.strolling .thumb .brake span:after{content:"Turn";font-size:10px}
+.phone #invitation{padding:13px 12px}
+.phone #invitation p{font-size:13px;margin-bottom:9px}
+.phone #invitation button{font-size:12px;padding:8px}
+.phone #parkBar{top:calc(var(--top) + 44px);left:var(--left);gap:3px}
+.phone #parkBar button{font-size:11px;padding:5px 8px;min-height:37px}
+.phone #parkAction{bottom:calc(var(--bottom) + var(--btn) + 12px)}
+.phone #hud.strolling #nav{width:clamp(145px,24vw,211px)}
+.phone #hud.bigPark.strolling #nav{width:min(87vw,500px,121vh)}
+.phone #parkNote{top:auto;bottom:calc(var(--bottom) + var(--btn) + 72px);width:min(332px,82vw);font-size:12px;padding:9px}
+@media (max-width:550px){.phone #parkBar{flex-direction:column}.phone #parkBar button{min-height:34px}.phone #hud.strolling #loc{top:calc(var(--top) + 123px);max-width:50vw}.phone #hud.strolling #nav{width:41vw}}
+@media (max-height:500px) and (orientation:landscape){
+.phone #invitation{display:flex;width:max-content;align-items:center;gap:12px;padding:8px 13px;max-width:97vw;bottom:var(--bottom)}
+.phone #visitTitle{font-size:15px;margin:0}.phone #invitation p{font-size:12px;margin:0}
+.phone #invitation .forestLabel{display:none}
+.phone #invitation button{min-width:107px;padding:5px}
+.phone #parkTalk{font-size:14px;max-width:44vw;padding:6px 10px}
+.phone #parkNote{top:auto;bottom:calc(var(--bottom) + 49px);width:43vw;padding:5px;font-size:10px}
+.phone #noteTitle{font-size:12px}.phone #parkAction{bottom:var(--bottom);min-height:36px;font-size:12px}
+.phone #parkBar{flex-direction:column}.phone #parkBar button{min-height:33px}
+}
+
 </style></head><body>
 <canvas id="view"></canvas>
 <div id="splash" class="screen">
@@ -199,15 +254,26 @@ h2{font:39px/1 Race;margin:5px 0 20px}#close{float:right;font-size:27px}#stops{d
 <div id="tools"><button id="menu" title="Pause & routes (Esc)"><svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></svg></button><button id="cam" title="Camera (C)"><svg viewBox="0 0 24 24"><path d="M3 7H7L9 4H15L17 7H21V20H3Z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="sun" title="Change light (N)">☀</button><button id="mute" title="Sound (M)">♫</button></div>
 <button class="chip" id="recover" aria-label="Return to road" title="Return to road"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 3 9 M3 4v6h6"/></svg></button><button id="full" class="chip" hidden aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6"/></svg></button><button id="robCam" class="chip" hidden>T · Train view</button><button id="guide" title="Follow the main road (G)">G · Road assist</button>
 <div class="chip" id="loc"><div id="zone"></div><div id="coords"></div></div>
-<button id="nav" class="chip" title="Change map zoom"><canvas id="map" width="440" height="352"></canvas><div id="dist"><span id="destination">KGP JN</span> <b id="left"></b></div></button>
+<button id="nav" class="chip" title="Change map zoom"><canvas id="parkMap" width="600" height="350" hidden></canvas><canvas id="map" width="440" height="352"></canvas><div id="dist"><span id="destination">KGP JN</span> <b id="left"></b></div></button>
 <div id="speed" class="chip"><div id="avatar"></div><div><span id="num">0</span> <small>KM/H</small><div id="rpm"></div></div><div><span id="gear">1</span><div class="tiny" id="bearing"></div></div></div>
 <div class="chip" id="help"><kbd>WASD</kbd> Ride <kbd>Space</kbd> Boost <kbd>H</kbd> Horn <kbd>R</kbd> Recover</div>
 <div id="mobile">
 <div class="thumb left"><button class="small" data-key="KeyH" aria-label="Horn" title="Horn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h4l10-5v14l-10-5H3z M7 10v4l2 5H6l-2-5 M20 9q3 3 0 6"/></svg><span>Horn</span></button><button class="" data-key="KeyA" aria-label="Steer left" title="Steer left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></button><button class="" data-key="KeyD" aria-label="Steer right" title="Steer right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l7 7-7 7"/></svg></button></div>
 <div class="thumb right"><button class="small" data-key="Space" aria-label="Boost and wheelie" title="Boost and wheelie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 5 14h7l-2 8 9-12h-7z"/></svg><span>Boost</span></button><button class="brake" data-key="KeyS" aria-label="Brake and reverse" title="Brake and reverse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg><span>Brake</span></button><button class="hot" data-key="KeyW" aria-label="Accelerate" title="Accelerate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14l7-7 7 7"/></svg><span>Ride</span></button></div></div>
+<div id="invitation" hidden role="dialog" aria-labelledby="visitTitle">
+ <div class="forestLabel">WEST BENGAL FOREST DEPT.</div>
+ <h2 id="visitTitle">হিজলি ইকোপার্ক (Hijli Eco Park)</h2>
+ <p>Do you want to explore Hijli Eco Park?</p>
+ <div><button id="yesPark"><span>Yes — Visit Eco Park</span> <kbd>Y / Enter</kbd></button><button id="noPark">No — Continue Bike Ride <kbd>N / Esc</kbd></button></div>
+</div>
+<div class="bubble" id="parkTalk" hidden></div>
+<div id="parkNote" hidden><strong id="noteTitle"></strong><div id="noteText"></div></div>
+<div id="parkBar" hidden><button id="pace"></button><button id="parkExit">Return to bike</button></div>
+<button id="parkAction" hidden></button>
+<div id="parkKeys"><b>W</b> Walk &nbsp; <b>A D</b> Turn &nbsp; <b>S</b> Turn back &nbsp; <b>Shift</b> Pace &nbsp; <b>E</b> Interact &nbsp; <b>B</b> Bike</div>
 <div id="hi" class="bubble" hidden>Hi!</div><div id="say" class="bubble" hidden></div><div id="hearts" hidden>😍😍</div><div id="milk" hidden><span></span><div><i></i><i></i><i></i><i></i><i></i></div></div><div id="toast" hidden></div>
 </div>
-<div id="panel" class="screen" hidden><div class="card"><button id="close" aria-label="Close">×</button><h2 id="ptitle">ROUTE STOPS</h2><section id="travel"><div class="scale"><button data-scale="1"></button><button data-scale="3"></button></div><p>Choose a stop to ride from there. Switching scale restarts at Gopali.</p><div id="stops"></div></section><section id="keys"><div class="tapHelp"><p><strong>Hold Ride</strong> to accelerate. Press Brake to slow down, then keep holding to reverse. Steer with your left thumb while holding Ride with your right.</p><p>Hold <strong>Boost</strong> for a wheelie. Tap the horn or switch on Road assist to follow the main road. Steering turns assist off.</p><p>Tap the map to zoom. Use the top buttons to pause, change camera, change lighting or mute. Tap the curved arrow to return to the road.</p><p>Take the first right beside the pandal for the balcony. At the flyover, tap Train view to see the express.</p></div><div class="keyHelp"><p><strong>W / ↑</strong> Throttle &nbsp; <strong>S / ↓</strong> Brake, then reverse &nbsp; <strong>A D / ← →</strong> Steer<br><strong>Space</strong> Boost & wheelie &nbsp; <strong>H</strong> Horn &nbsp; <strong>C</strong> Camera &nbsp; <strong>N</strong> Light &nbsp; <strong>M</strong> Sound<br><strong>G</strong> Road assist while accelerating &nbsp; <strong>R</strong> Return to road &nbsp; <strong>Esc</strong> Pause</p><p>Tap the GPS to zoom. Press T near the flyover to watch the train. Take the first right at the pandal and ride past the cream house to meet the girl on the balcony. Steering cancels road assist.</p></div></section><div class="row"><button id="back" class="go">BACK</button><button class="action" id="reset">Return to road</button><button class="action" id="home">Title screen</button></div></div></div>
+<div id="panel" class="screen" hidden><div class="card"><button id="close" aria-label="Close">×</button><h2 id="ptitle">ROUTE STOPS</h2><section id="travel"><div class="scale"><button data-scale="1"></button><button data-scale="3"></button></div><p>Choose a stop to ride from there. Switching scale restarts at Gopali.</p><div id="stops"></div></section><section id="keys"><div class="tapHelp"><p><strong>Hold Ride</strong> to accelerate. Press Brake to slow down, then keep holding to reverse. Steer with your left thumb while holding Ride with your right.</p><p>Hold <strong>Boost</strong> for a wheelie. Tap the horn or switch on Road assist to follow the main road. Steering turns assist off.</p><p>Tap the map to zoom. Use the top buttons to pause, change camera, change lighting or mute. Tap the curved arrow to return to the road.</p><p>Take the first right beside the pandal for the balcony. At the flyover, tap Train view to see the express.</p><p><strong>Hijli Eco Park</strong> · Slow down by the gate or select the visit under Explore route. Hold Walk to stroll, tap Turn to turn around and use the pace button to walk faster. Tap the park map to see the names. Choose Return to bike to leave.</p></div><div class="keyHelp"><p><strong>Hijli Eco Park</strong> · Stop at the gate or choose the visit under Explore route. Press Y to enter or N to continue riding. Walk with WASD or the arrows, toggle pace with Shift, and press E at a landmark. Click the park map for names. B returns to your bike.</p><p><strong>W / ↑</strong> Throttle &nbsp; <strong>S / ↓</strong> Brake, then reverse &nbsp; <strong>A D / ← →</strong> Steer<br><strong>Space</strong> Boost & wheelie &nbsp; <strong>H</strong> Horn &nbsp; <strong>C</strong> Camera &nbsp; <strong>N</strong> Light &nbsp; <strong>M</strong> Sound<br><strong>G</strong> Road assist while accelerating &nbsp; <strong>R</strong> Return to road &nbsp; <strong>Esc</strong> Pause</p><p>Tap the GPS to zoom. Press T near the flyover to watch the train. Take the first right at the pandal and ride past the cream house to meet the girl on the balcony. Steering cancels road assist.</p></div></section><div class="row"><button id="back" class="go">BACK</button><button class="action" id="reset">Return to road</button><button class="action" id="home">Title screen</button></div></div></div>
 <div id="error" hidden></div><script>window.onerror=(msg,url,line)=>{let e=document.getElementById('error');e.hidden=false;e.textContent=msg+' · '+line}</script>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -219,6 +285,26 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 'use strict';
+
+// World-space metres at full scale. Translate the entire park with N4 in Arcade mode.
+const HIJLI_ECOPARK_LAYOUT = {
+ bounds:{minX:685,maxX:900,minZ:-2050,maxZ:-1935},
+ bikeParking:{x:682.0,z:-2002.0,label:"Paid Two-Wheeler Parking (₹5)"},
+ mainGate:{x:688.0,z:-1996.6,label:"Hijli Eco Park Main Gate"},
+ ladyWaitingSpot:{x:686.5,z:-1993.8,label:"Lady Waiting Outside Gate"},
+ ticketOffice:{x:702.0,z:-2008.0,label:"Ticket Counter & Park Office (₹10)"},
+ herbsMuseum:{x:735.0,z:-2025.0,label:"Medicinal Herbs Garden & Museum"},
+ childrenPark:{x:745.0,z:-1972.0,label:"Children's Play Area (Swings & Slides)"},
+ deerEnclosure:{x:795.0,z:-2018.0,w:45,d:35,label:"Deer Park (হরিণের খাঁচা)"},
+ boatingLake:{x:815.0,z:-1965.0,rx:32,rz:20,label:"Scenic Boating Lake & Bench"},
+ picnicZone:{x:865.0,z:-1990.0,label:"Shaded Picnic Spots & Forest Loop"},
+ clockTower:{x:760.5,z:-1996.6,label:"Clock Tower"},
+ rangeOffice:{x:760.7,z:-2115.4,label:"Hijli Forest Corporation Range Office"},
+ forestOffice:{x:926.9,z:-2271.6,label:"Hijli Forest Office"},
+ restHouse:{x:1070.3,z:-2222.9,label:"Hijli Forest Rest House"}
+};
+
+const riderBits=[];let parkCut=false,parkBuilding=false;
 // Edit these lines to change the collision responses.
 const FUNNY_COLLISION_DIALOGUES = {
  pedestrian: ["PLACEHOLDER_PEDESTRIAN_1", "PLACEHOLDER_PEDESTRIAN_2"],
@@ -312,8 +398,10 @@ function material(m,c){let k=m.id+':'+c;if(!matCache.has(k)){let v=m.clone();v.c
 function part(g,c,x,y,z,w,h,d,rx=0,ry=0,rz=0,m=normal){
  tmp.position.set(x,y,z);tmp.scale.set(w,h,d);tmp.rotation.set(rx,ry,rz,'YXZ');tmp.updateMatrix();let matrix=tmp.matrix.premultiply(origin);
  if(dyn){let mesh=new T.Mesh(G[g],material(m,c));mesh.applyMatrix4(matrix);mesh.castShadow=m===normal||m===metal;mesh.receiveShadow=true;dyn.add(mesh);return mesh}
- let e=matrix.elements,X=floor(e[12]/70),Z=floor(e[14]/70),key=X+' '+Z,t=tiles.get(key);
- if(!t){t={x:X*70+35,z:Z*70+35,group:new T.Group(),sets:new Map()};tiles.set(key,t);world.add(t.group)}
+ let e=matrix.elements;
+ if(parkCut&&park.clearPlot(e[12],e[14]))return;
+ let chunk=parkBuilding?41:70,X=floor(e[12]/chunk),Z=floor(e[14]/chunk),key=chunk+' '+X+' '+Z,t=tiles.get(key);
+ if(!t){t={x:(X+.5)*chunk,z:(Z+.5)*chunk,park:parkBuilding,group:new T.Group(),sets:new Map()};tiles.set(key,t);world.add(t.group)}
  let id=g+m.id,b=t.sets.get(id);if(!b)t.sets.set(id,b={g:G[g],m,items:[]});b.items.push([matrix.clone(),c])
 }
 function bake(){
@@ -1145,41 +1233,6 @@ function smallBrush(p,d){
  part('thicket',k,q.x,h*.352,q.z,w,h,w*.83,.32,rnd()*pi,.02,woodMat);
  if(abs(d)<18)for(let i=-1;i<=1;i++)part('shedLeaf',pick(leaves),q.x+i*.33,h*.49,q.z,.374,h*1.23,.434,.2,p.a,-i*.62,litterMat)
 }
-function ecoGate(){
- // Preserve local 1:1 frontage around N4 in both route scales.
- let g=point(stops[4]),gateX=scale===1?eco.gate[0]:g.x+6.4;
- at(gateX,0,g.z,-pi/2+g.a,()=>{
- for(let j of [-1,1]){
- box(0x1e6643,3.45*j,2.39,0,.668,4.8,.74);
- box(0xc3974a,3.45*j,.41,0,.862,.823,.95);
- for(let k of [1.29,4.31])box(0xffc737,3.45*j,k,0,.718,.132,.789);
- box(0xffca2e,3.45*j,4.85,0,.91,.14,.987);
- for(let k=0;k<4;k++)box(0x335942,3.31*j,1.09,-.68-k*.7,.089,2.12,.12);
- for(let h of [.21,1.92])box(0x315644,3.31*j,h,-1.63,.111,.141,3.316)
- }
- box(0x155336,0,4.75,0,8.23,1.49,.46);
- board('HIJLI ECO PARK|WEST BENGAL FOREST DEPARTMENT','#105638',0,4.75,.261,8.09,1.403,0,'#ffdc49');
- box(0x374f39,0,5.563,0,8.85,.24,1.51);
- board('হিজলি ইকো পার্ক','#ffca24',0,3.75,.271,4.6,.52,0,'#143626')
- });
- for(let j of [-1,1])for(let i=0;i<16;i++){
- let s=g.s+j*(5.1+i*2.78),p=point(s);local(offset(p,6.72),()=>{
- box(0x396242,0,1.01,0,.14,2.01,.149);
- for(let h of [.45,1.64])box(0x31573c,0,h,0,.115,.083,2.86);
- for(let k=-6;k<=6;k++)box(0x336248,0,.991,k*.217,.037,1.836,.047)
- })
- }
- for(let j of [-1,1])local(offset(point(g.s-j*16),5.95),()=>at(0,0,0,j<0?pi:0,()=>{
- tube(0x22583d,0,1.927,0,.132,3.85,.132);board(j>0?'HIJLI ECO PARK  →|FOREST DEPARTMENT':'←  HIJLI ECO PARK|FOREST DEPARTMENT','#165a36',0,3.17,.1,3.95,1.315,0,'#ffe357')
- }));
- for(let [anchor,label] of [[eco.office,'HIJLI FOREST OFFICE'],[eco.rest,'FOREST REST HOUSE']]){
- let [x,z]=anchor;at(x*scale,0,z*scale,-pi/2,()=>{
- box(0xd7c8a8,0,1.81,-3.4,11,3.62,6.8);block(0,-3.4,11,6.8);
- for(let j of [-1,1]){grille(j*3.55,2,.06,1.97,1.31,0x2b6444);box(0x245c3e,0,4,-3.4+2.16*j,12,.198,4.73,j*.254)}
- box(bark,0,1.22,.08,1.39,2.44,.18);board(label,'#24583f',0,3.029,.165,6.23,.817,0,'#ffda65')
- })
- }
-}
 function woods(){
  const from=stops[3],to=zStation(2280);
  forestInfo={from,to,trunks:0,species:[0,0,0,0],sections:[],east:[],west:[]};
@@ -1194,7 +1247,7 @@ function woods(){
  }
  let lane=branch(coordinates,2.51,dust);return {s,p,lane,i,active:false,done:false}
  });
- let e=point(stops[4]),coords=[[e.x+3.74,e.z],[e.x+13,e.z+1.12],[e.x+24,e.z+3],[e.x+31,e.z+1]];
+ let e=point(stops[4]),coords=[[e.x+3.74,e.z],[e.x+7.65,e.z]];
  let ecoPath=branch(coords,3.5,dust);
  for(let side of [-1,1]){
  // Separate ditch banks and bed let the shoulder meet the forest floor at 6.2 m.
@@ -1246,7 +1299,7 @@ function woods(){
  for(let x=p.x+188;x<X+6;x+=22){
  let h=rnd(10,23);part('thicket',pick(leaves),x,h*.41,-z*scale,34,h*1.47,31,.22,0,.12,woodMat)
  }}
- ecoGate();teaSlope();crossingAnimals();lightForest()
+ teaSlope();crossingAnimals();lightForest()
 }
 function teaSlope(){
  let [x,z]=eco.tea;x*=scale;z*=scale;
@@ -1444,22 +1497,23 @@ function motorcycle(){
  ball(red,x*1.09,.809,.48,.086,.12,.71,-.23);
  rod(iron,0,1.09,-.48,.44*side,1.13,-.37,.056);rod(iron,.32*side,1.14,-.42,.43*side,1.39,-.46,.028);ball(tyre,.46*side,1.39,-.46,.21,.127,.075);
  glow(0xff8824,x*1.18,.776,.94,.082);
+ let from=dyn.children.length;
  // Jeans, boots, fitted sleeves and gloves
  rod(denim,x,.91,.29,x*1.39,.716,-.15,.213);ball(denim,x*1.4,.716,-.15,.212,.23,.238);
  rod(denim,x*1.4,.713,-.15,x*1.47,.374,.15,.165);ball(leather,x*1.47,.336,.064,.172,.15,.37);box(tyre,x*1.47,.273,.073,.172,.05,.36);
  ball(jacket,x*1.21,1.43,-.06,.214,.23,.26);rod(jacket,x*1.23,1.451,-.056,x*1.74,1.151,-.074,.178);
  ball(jacket,x*1.74,1.164,-.074,.182,.194,.178);rod(jacket,x*1.74,1.156,-.072,x*1.98,1.135,-.36,.149);ball(tyre,x*1.98,1.137,-.36,.134,.142,.158);
- rod(0x9d2926,x*1.64,1.43,-.02,x*2.16,1.17,-.07,.026)
+ rod(0x9d2926,x*1.64,1.43,-.02,x*2.16,1.17,-.07,.026);riderBits.push(...dyn.children.slice(from))
  }
  rod(trim,.283,.42,.12,.289,.565,.82,.18,metal);rod(tyre,.293,.561,.79,.298,.583,.868,.116);
  ball(tyre,0,.769,.32,.49,.211,1.26,-.17);ball(0x1a1c23,0,.898,-.18,.53,.431,.73,.25,0,0,metal);
  ball(black,0,.91,-.673,.439,.417,.35,.27);ball(0xfff6cc,0,.91,-.813,.31,.233,.13,.31,0,0,lit);
  ball(tyre,0,.699,-.69,.279,.11,.709);ball(tyre,0,.746,.665,.317,.114,.65);
  box(black,0,.666,.989,.213,.427,.07,.27);box(0xff3320,0,.848,.958,.32,.091,.095,0,0,0,lit);board('WB 34 • 0717','#fffde7',0,.642,1.049,.366,.107,0,'#11141b');
- ball(denim,0,.973,.237,.451,.32,.411);ball(jacket,0,1.257,.075,.562,.79,.418,-.49);
+ let torso=dyn.children.length;ball(denim,0,.973,.237,.451,.32,.411);ball(jacket,0,1.257,.075,.562,.79,.418,-.49);
  ball(jacket,0,1.426,-.039,.619,.326,.376,-.3);tube(jacket,0,1.555,-.092,.298,.158,.298,-.3);
  rod(0x55515a,0,1.078,.369,0,1.418,.17,.015);
- for(let j of [-1,1])rod(0xb9302b,0,1.362,.246,.237*j,1.434,.116,.026);
+ for(let j of [-1,1])rod(0xb9302b,0,1.362,.246,.237*j,1.434,.116,.026);riderBits.push(...dyn.children.slice(torso));
  });
  head=model(()=>{
  tube(skin,0,.023,0,.189,.192,.189);ball(0xbd7446,0,.212,-.024,.329,.409,.357);ball(0x17161a,0,.324,-.01,.37,.285,.389);ball(0x17161a,0,.239,.081,.35,.299,.202);
@@ -1575,7 +1629,7 @@ function tone(f,end,len,v,w='sine',lag=0,target=mixBus){if(!audio)return;
 function horn(){for(let f of [407,522]){tone(f,f*.984,.32,.128,'square');tone(f,f*.98,.28,.086,'sawtooth',.161)}}
 function sound(dt,rpm){
  if(!audio)return;
- mixBus.gain.setTargetAtTime(!muted&&running?.69:0,audio.currentTime,.039);if(!running)return;
+ mixBus.gain.setTargetAtTime(!muted&&running?.69:0,audio.currentTime,.039);if(!running||park.ambience())return;
  engine.frequency.setTargetAtTime(31+rpm*101+sin(time*35)*1.7+max(0,sin(pitch())*Math.sign(velocity))*min(140,abs(velocity)*19),audio.currentTime,.061);filter.frequency.value=139+rpm*432;volume.gain.setTargetAtTime((.122+rpm*.105)*(clashSource?.33:1),audio.currentTime,.035);
  beat-=dt;train-=dt;crickets();
  let p=bike.position,temple=dist(p,mandap)<dist(p,puja)?mandap:puja,d=dist(p,temple);
@@ -1618,7 +1672,7 @@ function agents(dt){
  let p=point(a.s),k=a.type==='pedestrian'?p.w/2+.58:a.slow?p.w/2-.56:p.w*.247;
  if(abs(a.s-stops[8])<12)k=a.slow?5.35:3.16;
  if(a.slow&&a.s>stops[9]-split&&a.s<stops[11]+split)k=min(3.56,k);
- if(guide&&a.dir===1&&!a.slow&&abs(a.s-near.s)<48&&abs(a.s-stops[8])>15)k+=clamp((48-abs(a.s-near.s))/27)*.62;let q=offset(p,-a.dir*k),d=dist(q,bike.position);a.obj.visible=d<148;
+ if(guide&&a.dir===1&&!a.slow&&abs(a.s-near.s)<48&&abs(a.s-stops[8])>15)k+=clamp((48-abs(a.s-near.s))/27)*.62;k=park.lane(a.s,k,a.dir);let q=offset(p,-a.dir*k),d=dist(q,bike.position);a.obj.visible=d<148;
  if(!a.obj.visible){a.touching=false;continue}
  a.obj.position.set(q.x,q.y+(a.type==='pedestrian'?.05*abs(sin(a.s*3)):0),q.z);a.obj.rotation.set(a.dir*Math.atan(grade(a.s)),p.a+(a.dir<0?pi:0),0,"YXZ");
  if(a.type==='pedestrian'||a.type==='cycle'){
@@ -1628,7 +1682,7 @@ function agents(dt){
  if(a.type==='pedestrian'){leg.position.z=.15*step;leg.rotation.x=.41*step;foot.position.z=.29*step;foot.position.y=.091+.076*max(0,cos(a.s*3.21)*(j===0?1:-1));arm.position.z=-.109*step;arm.rotation.x=-.43*step}
  else {foot.position.y=.31+.16*step;leg.position.y=.56+.083*step;leg.scale.y=.53-.122*step;arm.rotation.x=-.98;arm.position.z=-.19}
  }}
- if(running&&d<6&&abs(q.y-bike.position.y)<1.5){
+ if(running&&!park.active()&&d<6&&abs(q.y-bike.position.y)<1.5){
  let dx=bike.position.x-q.x,dz=bike.position.z-q.z;
  let hit=abs(dx*cos(p.a)-dz*sin(p.a))<(a.slow?.72:a.type==='truck'?1.56:1.21)&&abs(dx*sin(p.a)+dz*cos(p.a))<(a.slow?1.23:a.type==='truck'?4.41:2.43);
  if(hit&&!a.touching)collide(a.type);
@@ -1638,7 +1692,7 @@ function agents(dt){
 }
 function build(){
  if(world){scene.remove(world);world.traverse(o=>{if(o.isInstancedMesh)o.dispose();else if(o.geometry)o.geometry.dispose()})}
- world=new T.Group();scene.add(world);tiles=new Map();blocks=[];seed=619;path();railCenter={...deck(stops[10]),y:0};roads();gopali();prem();campus();let worldSeed=seed;flyover();seed=worldSeed;town();countryside();let oldSeed=seed;woods();seed=oldSeed;bake();traffic()
+ world=new T.Group();scene.add(world);tiles=new Map();blocks=[];seed=619;path();railCenter={...deck(stops[10]),y:0};roads();gopali();prem();campus();let worldSeed=seed;flyover();seed=worldSeed;town();countryside();let oldSeed=seed;parkCut=true;woods();parkCut=false;parkBuilding=true;park.build();parkBuilding=false;seed=oldSeed;bake();traffic()
 }
 function lighting(i){
  day=i;let n=i===2;skyU.topC.value.set([0x439ddb,0x6a83af,0x070f26][i]);scene.fog.color.set([0xcce2eb,0xffcf98,0x202b49][i]);scene.fog.density=[.0057,.0063,.0084][i];skyU.night.value=+n;
@@ -1654,6 +1708,7 @@ function locate(){
  let p=bike.position;gali=p.x>=3&&p.x<=105&&abs(p.z+24.5)<=1.78;
 }
 function reset(s=0){
+ park.reset();
  clearHands();stopClash();staticContact=null;railContact=false;towardGopali=false;
  // Ignore any overlap already present at a route stop until the two have separated.
  for(let a of npcs)a.touching=true;
@@ -1736,7 +1791,8 @@ function view(snap=false,dt=.016){
  let p=bike.position,a=heading,portrait=camera.aspect<.92;
  let open=clamp(profile(near.s)/ROB.rise)**1.24*clamp(1-max(0,near.dist-4)/5);
  scene.fog.density=mix([.0057,.0063,.0084][day],day===2?.00373:.00302,open);
- if(!started){desired.set(-2.6,1.73,-15.8);aim.set(12,3.9,-7);camera.fov=58}
+ if(park.active()){p=park.cameraPose(dt,snap)}
+ else if(!started){desired.set(-2.6,1.73,-15.8);aim.set(12,3.9,-7);camera.fov=58}
  else{
  camera.fov=mode===2?47:mode===1?52:clamp(58+abs(velocity)*.36+(portrait?11:0),56,79);
  let back=(portrait?5.25:4.68)-min(1.45,abs(velocity)*.048);
@@ -1757,15 +1813,15 @@ function view(snap=false,dt=.016){
  desired.set(p.x+sin(a)*back,p.y+2.31+open*.62-back*sin(pitch()),p.z+cos(a)*back);aim.set(p.x-sin(a)*5.3,p.y+.48-open*.06+5.3*sin(pitch()),p.z-cos(a)*5.3)
  }
  }
- camera.position.lerp(desired,(snap||love>3.94)?1:1-Math.exp(-dt*(mode===2?12:16)));if(shake>0)camera.position.x+=sin(time*75)*shake*.44;
+ if(!park.active())camera.position.lerp(desired,(snap||love>3.94)?1:1-Math.exp(-dt*(mode===2?12:16)));if(shake>0)camera.position.x+=sin(time*75)*shake*.44;
  camera.lookAt(aim);camera.updateProjectionMatrix();camera.updateMatrixWorld();sky.position.copy(camera.position);skyU.clock.value=elapsed;
  sun.target.position.copy(p);sun.position.copy(p).addScaledVector(skyU.dir.value,76);
- woodsLight();
+ woodsLight();if(park.active())park.light();
  renderer.shadowMap.autoUpdate=!touch&&forestMix<.78;
  if(snap||elapsed-lastShadow>(touch?.07:.045)||shadowDay!==day){renderer.shadowMap.needsUpdate=true;lastShadow=elapsed;shadowDay=day}
  for(let light of pujaLights)light.visible=abs(p.z)<44&&abs(p.x)<63;
  for(let t of tiles.values()){
- let d=max(abs(t.x-p.x),abs(t.z-p.z));t.group.visible=d<(forestMix>.8?224:340+open*99);
+ let d=max(abs(t.x-p.x),abs(t.z-p.z));t.group.visible=d<(t.park?(touch?102:138):park.active()?(touch?114:142):forestMix>.8?224:340+open*99);
  if(t.group.visible)for(let b of t.group.children)if(b.userData.wood)b.visible=d<(b.material===foliage?115:b.material===litterMat?94:190)
  }
 }
@@ -1863,6 +1919,7 @@ function pause(showControls=false){
 function resume(){document.activeElement?.blur();running=started;$('panel').hidden=true;$('hud').hidden=!started;$('splash').hidden=started;bike.visible=started;if(started){startAudio();if(clash?.paused)startVoice()}}
 function begin(s=0){started=true;lighting(day);reset(s);resume();if(!s)message('First right  •  Balcony Gali  ♥',3.4);else if(abs(s-stops[7])<28)message('Gate 2 on the left  •  C for side view')}
 function action(code){
+ if(park.consume(code))return;
  if(code==='Escape'){if(!$('panel').hidden)resume();else if(started)pause();return}
  if(!running){if(code==='Enter'&&$('panel').hidden)begin();return}
  if(code==='KeyT'&&abs(near.s-stops[10])<148*scale+20){trainView=!trainView;view(true)}
@@ -1874,7 +1931,7 @@ function action(code){
  if(code==='KeyM'){pauseVoice();muted=!muted;if(clash)startVoice();$('mute').textContent=muted?'×':'♫';message(muted?'Sound off':'Sound on',1)}
 }
 const keyMap={ArrowUp:'KeyW',ArrowDown:'KeyS',ArrowLeft:'KeyA',ArrowRight:'KeyD'};
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;let k=keyMap[e.code]||e.code;if(k==='Space'||keyMap[e.code])e.preventDefault();if(!e.repeat)action(k);keys[k]=true});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;let k=keyMap[e.code]||e.code;if(k==='Space'||keyMap[e.code]||k==='Backspace'&&park.active())e.preventDefault();if(!e.repeat)action(k);keys[k]=true});
 addEventListener('keyup',e=>keys[keyMap[e.code]||e.code]=false);
 const pointers=new Map();
 function clearHands(){
@@ -1944,17 +2001,978 @@ scenicStops();
 function portrait(img){let c=document.createElement('canvas');c.width=c.height=192;c.getContext('2d').drawImage(img,img.naturalWidth*.432,0,img.naturalWidth*.171,img.naturalWidth*.171,0,0,192,192);$('avatar').style.backgroundImage='url('+c.toDataURL()+')'}
 let art=$('art');if(art.complete)portrait(art);else art.onload=()=>portrait(art);
 if(new URLSearchParams(location.search).has('portrait')){let extra=new Image();extra.onload=()=>portrait(extra);extra.src='assets/hero_bike.png'}
-build();labels();lighting(1);reset();resume();
+
+// Hijli Eco Park. Scenery is built once per scale. All activities share one local metre grid.
+const park=(()=>{
+ const L=HIJLI_ECOPARK_LAYOUT,B=L.bounds,A=L.mainGate,D=L.deerEnclosure,W=L.boatingLake,P=L.bikeParking,F=L.ladyWaitingSpot,C=L.clockTower,O=L.ticketOffice,M=L.herbsMuseum,J=L.childrenPark,Z=L.picnicZone;
+ const seat={x:W.x,z:W.z-W.rz-2.9},join={x:A.x-1.9,z:A.z},entry={x:A.x+6,z:A.z};
+ const green=0x134734,cream=0xffecbb,teal=0x319e8c,rust=0xb1482b,gold=0xfac44e,steel=0x243634,oak=0x824323;
+ const V2=(x,z)=>({x,z}),ease=u=>{u=clamp(u);return u*u*(3-2*u)},lerp2=(a,b,t)=>V2(mix(a.x,b.x,t),mix(a.z,b.z,t));
+ let dx=0,dz=0,garden,gate=[],deer=[],boats=[],swings=[],paths=[],solid=[],trees=[],water,lawn,reflected=-2;
+ let guy,lady,actor=V2(entry.x,entry.z),a=0,state='BIKE_MODE',phase=0,speed=0,step=0,brisk=false,cool=false,choice='',back=false,bikeStart,bikeAngle,joinStart;
+ let moment='',momentT=0,score=0,earned=new Set(),nextBird=0,nextHeart=0,hearts=[],itinerary=[],opening=0,context='',restoreGuide=false,turnBack=false,attention=0;
+ const active=()=>state!=='BIKE_MODE',walking=()=>state==='COUPLE_WALK_MODE';
+ const worldP=(p,h=0)=>new V(p.x+dx,h,p.z+dz),localP=p=>V2(p.x-dx,p.z-dz);
+ const setLocal=(o,p,y=0)=>o.position.set(p.x,y,p.z),towards=(u,v)=>atan2(v.z-u.z,v.x-u.x);
+ function group(parent,x=0,y=0,z=0){let g=new T.Group();g.position.set(x,y,z);parent.add(g);return g}
+ function rect(x,z,w,d){solid.push({x,z,w:w/2,d:d/2})}
+ function open(x,z,pad=.6){
+  if(x<B.minX+pad||x>B.maxX-pad||z<B.minZ+pad||z>B.maxZ-pad)return false;
+  if(x<A.x+pad&&abs(z-A.z)>2.38)return false;
+  if(((x-W.x)/(W.rx+pad))**2+((z-W.z)/(W.rz+pad))**2<1&&!(abs(x-W.x+10)<.8&&z<W.z-W.rz+6.6))return false;
+  for(let b of solid)if(abs(x-b.x)<b.w+pad&&abs(z-b.z)<b.d+pad)return false;
+  return true
+ }
+ // Combine rigid, coloured parts within one articulated joint into a single draw.
+ const solidLit=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
+ function rigid(parent,fn,x=0,y=0,z=0){
+  let shapes=model(fn),pos=[],norm=[],col=[],idx=[],nm=new T.Matrix3(),v=new V();
+  for(let m of shapes.children){
+   m.updateMatrix();nm.getNormalMatrix(m.matrix);let g=m.geometry,p=g.attributes.position,n=g.attributes.normal,c=m.material.color,o=pos.length/3;
+   for(let i=0;i<p.count;i++){
+    v.fromBufferAttribute(p,i).applyMatrix4(m.matrix);pos.push(v.x,v.y,v.z);
+    v.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();norm.push(v.x,v.y,v.z);col.push(c.r,c.g,c.b)
+   }
+   for(let i=0;i<(g.index?g.index.count:p.count);i++)idx.push(o+(g.index?g.index.getX(i):i))
+  }
+  let geo=new T.BufferGeometry();geo.setIndex(idx);
+  for(let [name,attr] of [['position',pos],['normal',norm],['color',col]])geo.setAttribute(name,new T.Float32BufferAttribute(attr,3));
+  let obj=new T.Mesh(geo,solidLit);obj.castShadow=obj.receiveShadow=true;obj.position.set(x,y,z);parent.add(obj);return obj
+ }
+ const pavers=tex(512,512,(c,w,h)=>{
+  c.fillStyle='#7a5c42';c.fillRect(0,0,w,h);
+  for(let j=0;j<16;j++)for(let i=-1;i<8;i++){
+   let x=i*64+32*(j%2),y=j*32;
+   c.fillStyle=pick(['#d99c68','#d18b5e','#dea975','#cc8052','#cc8960','#ce8461']);c.fillRect(x+1,y+1,62,30);
+   c.fillStyle='#ffe1a46b';c.fillRect(x+1,y+1,62,2);c.fillStyle='#58312d3a';c.fillRect(x+1,y+29,62,2);
+  }
+  for(let j=0;j<31000;j++){c.fillStyle=j%2?'#4c30251f':'#ffedd721';c.fillRect(rnd(0,w),rnd(0,h),2,2)}
+ });pavers.wrapS=pavers.wrapT=T.RepeatWrapping;
+ const pathMat=new T.MeshLambertMaterial({map:pavers,side:T.DoubleSide}),grassMat=surface(0x75a446,'ground');
+ // Moving, filtered leaf shadows across the paved paths and the garden floor.
+ const leafLight=tex(512,512,(c,w,h)=>{
+  c.fillStyle='#fff';c.fillRect(0,0,w,h);
+  for(let j=0;j<47;j++){
+   let x0=rnd(0,w),y0=rnd(0,h),r=rnd(19,62);
+   for(let i=0;i<82;i++){
+    let a=rnd(0,2*pi),l=r*sqrt(rnd()),x=(w+x0+cos(a)*l)%w,y=(h+y0+sin(a)*l)%h;
+    c.fillStyle=i%4?'#293e2b6f':'#2b382475';c.beginPath();c.ellipse(x,y,rnd(2.3,5.4),rnd(3.4,10),a,0,2*pi);c.fill()
+   }
+  }
+ });
+ leafLight.wrapS=leafLight.wrapT=T.RepeatWrapping;
+ for(let mat of [pathMat,grassMat]){
+  const base=mat.onBeforeCompile;
+  mat.customProgramCacheKey=()=>mat===pathMat?'hijli-paving':'hijli-grass';
+  mat.onBeforeCompile=function(s,r){
+   base.call(this,s,r);s.uniforms.leafMask={value:leafLight};s.uniforms.seconds=skyU.clock;s.uniforms.isNight=skyU.night;
+   s.vertexShader='varying vec2 gardenXZ;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\ngardenXZ=(modelMatrix*vec4(transformed,1.)).xz;');
+   s.fragmentShader='uniform sampler2D leafMask;uniform float seconds,isNight;varying vec2 gardenXZ;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+    vec2 uvLeaf=gardenXZ*.064+.002*vec2(sin(seconds*1.1+gardenXZ.y*.7),cos(seconds*.9+gardenXZ.x*.3));
+    float shadeLeaf=texture2D(leafMask,uvLeaf).r;
+    outgoingLight*=mix(vec3(.59,.65,.71),vec3(1.05,1.025,1.),mix(shadeLeaf,1.,isNight));
+    #include <opaque_fragment>
+   `)
+  }
+ }
+ function walkPath(nodes,width=3.25){
+  let curve=new T.CatmullRomCurve3(nodes.map(([x,z])=>new V(x,0,z)),false,'centripetal'),n=Math.ceil(curve.getLength()/1.1),seq=curve.getSpacedPoints(n);
+  let vs=[],uv=[],idx=[],len=0;
+  for(let i=0;i<seq.length;i++){
+   let p=seq[i],t=seq[min(n,i+1)].clone().sub(seq[max(0,i-1)]).normalize();
+   if(i)len+=p.distanceTo(seq[i-1]);
+   for(let j of [-1,1]){
+    vs.push(p.x-t.z*width*j/2,.055+paths.length*.002,p.z+t.x*width*j/2);uv.push(width*(j+1)/4.8,len/2.4);
+    if(i&&paths.length<4){
+     let u=seq[i-1],mid=lerp2(u,p,.5);
+     let cx=mid.x-t.z*width*j/2,cz=mid.z+t.x*width*j/2;
+     let junction=paths.length===0?(cx<A.x+14||abs(cx-M.x)<1.7||cx>C.x-10):abs(cz-A.z)<2.44&&cx<C.x-2;
+     if(!junction)box(0xd4c096,cx,.044,cz,.118,.094,p.distanceTo(u)+.033,0,atan2(t.x,t.z),0)
+    }
+   }
+   let k=i*2;if(i)idx.push(k-2,k-1,k,k,k-1,k+1)
+  }
+  let geo=new T.BufferGeometry();geo.setIndex(idx);geo.setAttribute('position',new T.Float32BufferAttribute(vs,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.computeVertexNormals();
+  let mesh=new T.Mesh(geo,pathMat);mesh.receiveShadow=true;garden.add(mesh);paths.push(seq)
+ }
+ const fenceTex=tex(128,128,(c,w,h)=>{
+  c.strokeStyle='#6e7664';c.lineWidth=3;
+  for(let i=-4;i<8;i++){c.beginPath();c.moveTo(i*32,0);c.lineTo(i*32+128,h);c.moveTo(i*32,0);c.lineTo(i*32-128,h);c.stroke()}
+ });fenceTex.wrapS=fenceTex.wrapT=T.RepeatWrapping;fenceTex.repeat.set(4,3);
+ const meshWire=new T.MeshLambertMaterial({map:fenceTex,side:T.DoubleSide,transparent:true,opacity:.74,depthWrite:false});
+ function fence(x,z,X,Z,h=1.14,chain=false){
+  let len=hypot(X-x,Z-z),n=Math.ceil(len/2.8),gap=len/n;
+  at(x,0,z,-atan2(Z-z,X-x),()=>{
+   for(let i=0;i<=n;i++){
+    tube(chain?0x744832:green,i*gap,h*.5,0,.129,h+.23,.129);
+    if(i===n)continue;
+    for(let k of [.15,h])box(chain?oak:green,(i+.5)*gap,k,0,gap,.064,.064);
+    if(chain)part('plane',0xffffff,(i+.5)*gap,h/2,0,gap,h,1,0,0,0,meshWire);
+    else rod(green,i*gap,.16,0,(i+1)*gap,h,0,.042)
+   }
+  })
+ }
+ function parkBench(x,z,rot=0){
+  at(x,0,z,rot,()=>{
+   for(let f of [-1,1]){
+    box(steel,f*.91,.26,0,.085,.52,.51);box(steel,f*.91,.68,-.27,.076,.72,.08,-.12);
+    box(steel,f*.98,.631,0,.058,.06,.57);box(steel,f*.98,.51,.23,.052,.27,.064)
+   }
+   for(let i=0;i<4;i++)box(oak,0,.455,-.198+.132*i,2.23,.082,.12);
+   for(let i=0;i<3;i++)box(i===1?0xa65d2d:oak,0,.64+.156*i,-.269-i*.022,2.25,.135,.065,-.14)
+  });
+  rect(x,z,abs(cos(rot))*1.7+.57,abs(sin(rot))*1.7+.57)
+ }
+ function parkSign(x,z,txt,r=-pi/2,w=3){
+  at(x,0,z,r,()=>{for(let i of [-1,1])tube(green,i*w*.39,.98,0,.073,1.96,.073);box(oak,0,1.59,0,w+.11,.8,.097);board(txt,'#114833',0,1.59,.055,w,.716,0,'#f7e5ae')})
+ }
+ function flower(x,z,h,col){
+  rod(0x397027,x,.04,z,x+.05,h,z,.024,woodMat);
+  part('leaf',0x4c8b2c,x,h*.57,z,.136,.081,.38,-.31,h*13,.31,woodMat);
+  for(let i=0;i<5;i++){let a=i*2*pi/5;part('leaf',col,x+cos(a)*.089,h+.024,z+sin(a)*.089,.147,.13,.166,.28,a,.24,woodMat)}
+  part('thicket',0xffb923,x,h+.084,z,.092,.083,.092,0,0,0,woodMat)
+ }
+ function hedge(x,z,w,d,h=.68){
+  box(0x52882c,x,h*.48,z,w,h,d,0,0,0,woodMat);
+  for(let i=0;i<max(w,d)*6;i++)part('thicket',pick([0x62992f,0x82b63f,0x608e1c,0x99bb32]),x+rnd(-w*.48,w*.48),h*.9,z+rnd(-d*.48,d*.48),.46,rnd(.24,.41),.45,.15,rnd()*pi,0,woodMat)
+ }
+ function parkTree(x,z,h,palm=false){
+  trees.push({x,z});rect(x,z,.49,.49);
+  let r=palm?.29:.43;
+  part('spar',palm?0x897961:0x755137,x,h*.46,z,r,h*.94,r,0,0,0,woodMat);
+  for(let j=0;j<3;j++)tube([rust,cream,rust][j],x,.211+j*.4,z,r+.028-j*.006,.405,r+.028-j*.006,0,0,0,woodMat);
+  if(palm){
+   tube(0x618044,x,h*.94,z,.25,h*.14,.25);
+   for(let j=0;j<15;j++){
+    let a=j*2.4,l=rnd(2.55,3.56),bend=rnd(.68,2.7);
+    at(x,h,z,a,()=>{for(let k=0;k<6;k++){
+     let t=k/6,y=1.1*sin(pi*t)-bend*t*t;
+     let Y=1.1*sin(pi*(t+1/6))-bend*(t+1/6)**2;
+     part('leaf',pick([0x325a21,0x486e2b,0x759431]),0,(y+Y)/2,l*(t+.08),.26+.49*sin(pi*t),.111,hypot(l/6,y-Y)*1.48,atan2(y-Y,l/6),0,0,woodMat)
+    }})
+   }
+  }else for(let j=0;j<6;j++){
+   let a=j*2.4,x1=x+cos(a)*2.46,z1=z+sin(a)*2.46,y=h*rnd(.73,1.04);
+   rod(0x705037,x,h*.47,z,x1,y,z1,.17,woodMat);
+   part('crown',pick(leaves),x1,y,z1,5.8,rnd(3.9,5.68),5.7,rnd(-.22,.22),a,.1,woodMat);
+   part('plane',0x639033,x1,y-1.24,z1,5.8,4.74,1,-1.04,a,.31,foliage)
+  }
+ }
+
+ function entrance(){
+  let x=A.x,z=A.z;
+  box(0xc89e76,x-2.7,.009,z-1.8,5.1,.04,13.3);
+  box(0x585e59,P.x+.81,.025,P.z,3.2,.038,4.55);
+  for(let j of [-1,1])box(0xffdd85,P.x+.8,.05,P.z+j*2,3.16,.02,.107);
+  box(0xffdd85,P.x-.82,.054,P.z,.1,.019,4.1);
+  parkSign(P.x+2.9,P.z-1.3,'P  •  TWO-WHEELERS|₹5   /   BIKE',-pi/2,2.68);
+  at(x,0,z,-pi/2,()=>{
+   for(let j of [-1,1]){
+    let u=j*3.45;
+    box(rust,u,2.34,0,.93,4.68,.91);box(cream,u,.241,0,1.19,.482,1.15);
+    for(let h of [.56,3.99,4.64])box(cream,u,h,0,1.1,.139,1.08);
+    for(let k=0;k<25;k++)box(0xc8694c,u,.61+k*.139,.459,.93,.012,.01);
+    box(green,u,2.259,.481,.42,2.54,.042);
+    for(let k=0;k<3;k++)part('leaf',gold,u,1.826+k*.383,.536,.201,.326,.06,0,0,j*.36);
+    glow(0xffec9e,u,4.93,0,.465)
+   }
+   box(rust,0,4.38,0,7.7,.786,.78);box(cream,0,4.837,0,8.08,.134,.89);
+   board('HIJLI ECO PARK — WEST BENGAL FOREST DEPT.','#144834',0,4.36,.404,6.11,.712,0,'#fff5d6');
+   board('হিজলি ইকোপার্ক  •  HIJLI ECO PARK','#154433',0,4.36,-.406,6.11,.711,pi);
+   let title='HIJLI ECO PARK';
+   for(let i=0;i<title.length;i++){
+    let u=(i-6.5)*.47;if(title[i]!==' '){
+     const key='eco-'+title[i];
+     if(!boards.has(key)){
+      let map=tex(96,144,(c,w,h)=>{c.font='900 131px Arial';c.textAlign='center';c.fillStyle='#fdf4cf';c.fillText(title[i],48,122,94)});
+      boards.set(key,new T.MeshBasicMaterial({map,transparent:true,alphaTest:.4,side:T.DoubleSide}))
+     }
+     part('plane',white,u,5.36+.006*u*u,0,.48,1.06,1,0,0,0,boards.get(key))
+    }
+   }
+  });
+  for(let j of [-1,1]){
+   let pivot=group(garden,x,0,z+j*3.02);gate.push({pivot,j});
+   rigid(pivot,()=>{
+    for(let i=0;i<16;i++){
+     let u=i/15,t=-j*u*2.99,h=2.64+.29*cos(pi*2*u)+u*.51;
+     box(steel,0,h*.5,t,.054,h,.056);
+     part('cone',gold,0,h+.089,t,.094,.215,.094);
+     if(i>0)rod(steel,0,h,t,0,2.64+.29*cos(pi*2*(u-1/15))+(u-1/15)*.51,t+j*.1993,.078)
+    }
+    for(let h of [.18,.55,1.05,1.48,2.33])box(steel,0,h,-j*1.49,.086,.081,3.01);
+    for(let k=0;k<9;k++)part('ring',steel,0,1.264,-j*(k+.5)*.33,.36,.34,.32,0,pi/2);
+    ball(gold,-.089,1.4,-2.86*j,.13,.13,.13)
+   })
+  }
+  fence(x,B.minZ,x,z-3.75,1.83);fence(x,z+3.75,x,B.maxZ,1.83);
+  fence(x,B.minZ,B.maxX,B.minZ);fence(x,B.maxZ,B.maxX,B.maxZ);fence(B.maxX,B.minZ,B.maxX,B.maxZ);
+  for(let j of [-1,1])parkSign(x-2.72,z+j*14,'HIJLI ECO PARK|FOREST DEPARTMENT',j===1?0:pi,3.14);
+  block(x,z,.37,B.maxZ-B.minZ);
+  for(let t of [L.rangeOffice,L.forestOffice,L.restHouse]){
+   at(t.x,0,t.z,-pi/2,()=>{
+    box(cream,0,1.86,-3,11,3.72,6.1);block(0,-3,11,6.1);
+    for(let j of [-1,1]){grille(j*3.55,2,.06,1.97,1.31,green);box(green,0,4,-3+2*j,12,.19,4.49,j*.25)}
+    box(oak,0,1.22,.08,1.39,2.44,.18);board(t.label.toUpperCase(),'#174738',0,3.02,.177,9.91,.74)
+   })
+  }
+ }
+ function offices(){
+  at(O.x,0,O.z,0,()=>{
+   box(cream,0,1.72,0,8.8,3.45,5);box(rust,0,.48,0,8.95,.96,5.15);
+   box(green,0,3.52,0,9.94,.23,6.67);box(white,0,3.7,0,9.48,.166,6.29);
+   box(0x364638,-.77,1.86,2.53,3.01,1.65,.08);box(0x663719,-.76,1.05,2.78,3.55,.13,.67);
+   for(let i=-4;i<=4;i++)tube(steel,-.76+i*.32,2.12,2.67,.029,1.12,.029);
+   box(green,3.41,1.31,2.54,1.34,2.62,.09);
+   board('TICKETS  •  ₹10    /    PARK OFFICE','#184332',0,3.17,2.57,7.11,.565);
+   board('Tue–Sun 8:30 AM – 5:00 PM|Mon Closed','#703627',-3.33,1.98,2.604,1.98,.854);
+   board('TICKETS  •  ₹10','#175337',-4.43,2.42,0,3.68,.68,-pi/2);
+   box(0xc89069,0,.073,3.04,9.32,.19,1.32)
+  });rect(O.x,O.z,8.9,5.23);parkBench(O.x+5.9,O.z+1.6);
+  at(M.x,0,M.z,0,()=>{
+   box(0xf3efdc,0,3.33,0,15.6,6.66,9.1);
+   for(let i=-3;i<=3;i++){
+    box(0x698fa1,i*2,5.32,4.569,1.86,2.45,.11);
+    box(0xb8d8d3,i*2,5.29,4.648,.054,2.51,.048)
+   }
+   for(let j of [-1,1]){
+    box(teal,j*6.11,1.85,4.65,.611,3.8,.24);grille(j*4.28,1.96,4.59,2.48,1.84,teal);
+    box(steel,0,7.08,j*2.4,16.95,.16,5.41,.131*j);
+    let u=j*2.42;
+    tube(0xbe4930,u,1.7,6.72,.45,3.46,.41);
+    for(let k of [-1,1])rod(rust,u,2.45,6.72,u+k*.64,3.44,6.72,.19);
+    for(let k=0;k<6;k++)ball(0xf0ae6a,u+sin(k)*.095,.46+k*.425,6.93,.065,.116,.041)
+   }
+   box(0x25332f,0,1.61,4.61,3.55,3.23,.12);
+   board('HERBARIUM|ভেষজ উদ্যান','#28534a',0,1.95,4.687,1.95,1.13,0,'#ebdf91');
+   for(let j of [-1,1]){
+    box(0xaa693b,j*1.41,1.65,4.725,.47,3.12,.112);
+    for(let k=0;k<11;k++)box(0xb5734f,j*1.41,.43+k*.24,4.794,.4,.15,.057);
+    tube(0x308995,j*2.82,.472,7.21,.66,.55,.66);
+    tube(0x60aea3,j*2.82,.751,7.21,.75,.104,.75);
+    for(let k=0;k<23;k++){
+     let theta=k*2.4;
+     part('leaf',k%2?0x468534:0x8bb337,2.82*j+.222*cos(theta),.85+k*.026,7.21+.22*sin(theta),.14,.29,.49,.52,pi/2-theta,.29,woodMat)
+    }
+   }
+   box(teal,0,3.9,4.72,15.7,.24,.4);
+   for(let j=-19;j<=19;j++)tube(0xd45838,j*.16,3.51,5.88,.182,3.51,.19,pi/2+.091);
+   for(let i=0;i<3;i++)box(0xab7250,0,.055+i*.136,6.02-i*.25,6.08,.152,3.75-i*.51);
+   board('MEDICINAL HERBS  •  MUSEUM','#106054',0,4.01,4.99,9.46,.81)
+  });rect(M.x,M.z,15.6,9.3);rect(M.x,M.z+6,5.3,2.66);
+  for(let side of [-1,1])for(let j=0;j<3;j++){
+   let x=M.x+side*(5.4+4.65*j),z=M.z+12;
+   box(oak,x,.167,z,4,.32,6.3);
+   for(let k=0;k<24;k++)part('crown',pick([0x4c932e,0x72a745,0x32763b]),x+(k%4)-1.5,.47,z+floor(k/4)-2.46,1.18,rnd(.69,1.31),1.2,0,rnd()*4,0,woodMat);
+   rect(x,z,3.9,6.2);parkSign(x,z+3.21,['TULSI','NEEM','ALOE VERA'][j],0,1.82)
+  }
+ }
+ const clockFace=new T.MeshBasicMaterial({map:tex(256,256,(c,w,h)=>{
+  c.fillStyle='#1a514a';c.fillRect(0,0,w,h);c.translate(128,128);c.fillStyle='#f8e8be';c.beginPath();c.arc(0,0,122,0,pi*2);c.fill();c.fillStyle='#283b32';
+  for(let i=0;i<60;i++){c.rotate(pi/30);c.fillRect(-2,-118,i%5?3:6,i%5?7:16)}
+  c.rotate(-1.08);c.fillRect(-6,-77,12,90);c.rotate(2.14);c.fillRect(-4,-99,8,110)
+ })});
+ function tower(){
+  at(C.x,0,C.z,0,()=>{
+   box(0x3a4340,0,1.37,0,5.7,2.74,5.7);box(cream,0,4.06,0,4.73,2.85,4.73);
+   box(0xf1d6ab,0,11.85,0,3.66,13.94,3.66);
+   for(let i=0;i<4;i++)at(0,0,0,i*pi/2,()=>{
+    for(let j of [-1,1])box(white,j*1.63,11.42,1.885,.28,12,.22);
+    for(let k=0;k<18;k++)box(0xffe6ba,0,6.64+k*.47,1.851,3.12,.098,.072,0,0,.27);
+    part('plane',white,0,16.82,1.87,2.61,2.61,1,0,0,0,clockFace);
+    for(let j=-2;j<=2;j++)box(green,j*.56,18.88,1.89,.29,.8,.12)
+   });
+   for(let y of [5.47,15.16,18.36,19.44])box(teal,0,y,0,y<6?5.25:4.25,.443,y<6?5.25:4.25);
+   part('cone',0xd59340,0,21.71,0,5.31,4.31,5.31);tube(gold,0,24,0,.074,1.7,.074);glow(gold,0,24.92,0,.33)
+  });rect(C.x,C.z,5.85,5.85)
+ }
+ function trailsAndGarden(){
+  // The centre avenue also links the promenade to the clock tower.
+  walkPath([[A.x-3,A.z],[O.x,A.z],[M.x,A.z],[C.x-3,A.z]],4.16);
+  walkPath([[A.x+1,A.z],[O.x-4,O.z+5],[O.x+5,O.z+4.75],[M.x-14,M.z+18],[M.x,M.z+17],[C.x-5,C.z-6],[D.x-21,D.z+20],[D.x,D.z+20],[D.x+23,D.z+20],[Z.x-21,Z.z-6],[Z.x,Z.z],[Z.x+18,Z.z-7],[Z.x+20,Z.z-26],[Z.x,Z.z-32],[Z.x-16,Z.z-19],[Z.x-11,Z.z],[Z.x-19,Z.z+2],[seat.x,seat.z-2],[W.x-28,W.z-20],[W.x-42,W.z-5],[J.x+3,J.z-6],[J.x-18,J.z-7],[O.x+9,A.z+9],[O.x,A.z+2],[A.x+1,A.z]],3.04);
+  walkPath([[M.x,A.z],[M.x,M.z+16],[M.x,M.z+7.7]],2.7);
+  walkPath([[C.x-9,A.z],[C.x-4,C.z+6],[C.x+4,C.z+6],[D.x-17,D.z+20],[W.x-9,W.z-26],[W.x-10,W.z-19]],3);
+  walkPath([[W.x-36,W.z-10],[W.x-34,W.z+10],[W.x,W.z+25],[W.x+33,W.z+17],[Z.x-6,Z.z+6],[Z.x,Z.z]],2.72);
+  walkPath([[D.x-26,D.z+19],[D.x-27,D.z-17],[D.x-10,D.z-24],[D.x+24,D.z-22],[D.x+27,D.z+4],[D.x+24,D.z+20]],2.46);
+  walkPath([[J.x-7,J.z-7],[J.x-12,J.z+4],[J.x+7,J.z+9],[J.x+16,J.z-4]],2.39);
+  for(let side of [-1,1]){
+   for(let k=0;k<7;k++){
+    const x=A.x+10+k*8.3,z=A.z+side*5.56;
+    if((side<0&&k<2)||abs(x-M.x)<4||k===1&&side>0)continue;
+    parkTree(x,z,11.3+rnd(0,3.3),true);rect(x+3.32,z,1.38,1.38);
+    for(let j=0;j<3;j++)part('crown',[0x194d31,0x286134,0x438234][j],x+3.32,1.06+j*1.16,z,2.51-j*.62,2.97-j*.31,2.51-j*.62,0,0,0,woodMat)
+   }
+   for(let [start,end] of [[A.x+5,A.x+8],[O.x+7,M.x-3],[M.x+3,C.x-13]]){
+    let z=A.z+side*2.87;
+    hedge((start+end)/2,z,end-start,.76,.68);rect((start+end)/2,z,end-start,.88);
+    for(let i=0;i<(end-start)*4.6;i++)flower(rnd(start,end),z+side*rnd(.57,1.25),rnd(.63,1.15),pick([0xffc843,0xf64a61,0xfff4db,0xff6b3a,0xffa5ae]));
+    fence(start,z+side*.43,end,z+side*.43,.64)
+   }
+  }
+  for(let j=0;j<128;j++){let r=rnd(3.43,4.73),a=j*2.4;flower(C.x+r*cos(a),C.z+r*sin(a),rnd(.35,.78),pick([0xffd028,0xfd5160,white,0xed7998]))}
+  parkBench(718,-1991.2,pi);parkBench(766,-1986,pi);parkBench(791,-2045,0);parkBench(821,-1936.65,pi);
+  parkSign(713,-1993,'PLAYGROUND  →|←  HERBS MUSEUM');parkSign(753,-2000,'DEER PARK  ↖|LAKE  ↗');
+  for(let i=0;i<680;i++){
+   let x=rnd(A.x+2,B.maxX),z=rnd(B.minZ+1,B.maxZ-1);
+   if(!open(x,z,2.41)||abs(z-A.z)<7&&x<C.x+4||dist({x,z},J)<14||dist({x,z},Z)<13||dist({x,z},seat)<12||abs(x-M.x)<10&&abs(z-M.z)<11)continue;
+   if(paths.some(seq=>seq.some(p=>(p.x-x)**2+(p.z-z)**2<12)))continue;
+   parkTree(x,z,rnd(8.9,16.9),i%12===1);
+   for(let t=0;t<4;t++)part('thicket',pick(leaves),x+rnd(-1,1),.227,z+rnd(-1,1),1.5,.84,1.3,.1,t,.18,woodMat)
+  }
+ }
+
+ function playground(){
+  at(J.x,0,J.z,0,()=>{
+   for(let s of [-1,1])for(let k of [-1,1])rod(s===1?red:blue,2.42*s,.02,1.58*k,2.42*s,3.1,0,.115);
+   rod(amber,-2.7,3.1,0,2.7,3.1,0,.135);
+   for(let s of [-1,1]){
+    let chain=group(garden,J.x+s*1.15,3.08,J.z);swings.push(chain);
+    rigid(chain,()=>{for(let k of [-1,1])rod(iron,k*.37,0,0,k*.37,-2.35,0,.027);box(red,0,-2.36,0,.91,.095,.44)})
+   }
+   box(teal,6,1.96,2,2,.163,2);
+   for(let i of [-1,1])for(let j of [-1,1])tube(blue,6+i*.9,1.7,2+j*.9,.13,3.52,.13);
+   part('cone',red,6,4,2,3.7,1.46,3.7);
+   box(amber,6,1,4.59,1,.116,3.865,.536);
+   for(let i of [-1,1]){rod(red,6+i*.49,2.13,2.93,6+i*.49,.171,6.22,.217);rod(blue,6+i*.55,2,1,6+i*.55,.1,-1.25,.092)}
+   for(let j=0;j<7;j++)box(amber,6,.23+j*.26,-1.1+j*.29,1.24,.117,.33)
+  });rect(J.x,J.z,4.9,2.97);rect(J.x+6,J.z+2.49,2.3,7.85);parkSign(J.x-5,J.z-5.3,'CHILDREN’S PARK',pi);
+  for(let [x,z] of [[Z.x,Z.z+6.5],[Z.x+8,Z.z-11],[Z.x-7,Z.z-15]]){
+   for(let j of [-1,1])for(let k of [-1,1])tube(oak,x+2.5*j,1.49,z+2.2*k,.21,2.98,.21);
+   part('cone',green,x,3.43,z,8.85,1.95,8.85);
+   box(oak,x,.78,z,3.7,.133,1.35);
+   for(let s of [-1,1]){
+    box(oak,x,.42,z+s,3.7,.116,.416);
+    for(let j of [-1,1])rod(oak,x+j,.02,z+s,x+j,.79,z-s*.42,.175)
+   }
+   rect(x,z,5.1,4.4)
+  }
+  parkSign(Z.x-4.6,Z.z+2.84,'PICNIC GROVE',pi)
+ }
+ function herd(){
+  let x=D.x-D.w/2,X=D.x+D.w/2,z=D.z-D.d/2,Z=D.z+D.d/2;
+  rect(D.x,D.z,D.w,D.d);
+  for(let e of [[x,z,X,z],[X,z,X,Z],[X,Z,x,Z],[x,Z,x,z]])fence(...e,1.68,true);
+  parkSign(D.x+5,Z+.21,'DEER PARK|হরিণের খাঁচা',0,3.51);
+  for(let i=0;i<450;i++)part('leaf',pick([0x83b13f,0xb1bb41,0x5c861f]),rnd(x+.4,X-.4),.14,rnd(z+.28,Z-.3),.22,rnd(.21,.72),.18,.11,rnd()*pi,.33,woodMat);
+  for(let i=0;i<7;i++){
+   let body=group(garden),hide=i%2?0xb86531:0x98532d;
+   body.scale.setScalar(i===3?.68:i===6?.8:1);
+   rigid(body,()=>{
+    ball(hide,0,.861,.044,.451,.545,1.21);ball(cream,0,.717,0,.388,.302,1);
+    ball(white,0,.935,.554,.212,.23,.19);ball(hide,0,.998,.632,.105,.235,.113,.28);
+    for(let j of [-1,1])for(let k=0;k<16;k++){
+     let z=k*.058-.41;part('leaf',cream,j*(.217-.25*z*z-(k%2)*.035),.913+.102*(k%2),z,.045,.046,.056)
+    }
+   });
+   let neck=group(body,0,.88,-.365);
+   rigid(neck,()=>{
+    rod(hide,0,-.059,0,0,.531,-.307,.222);ball(hide,0,.54,-.346,.287,.31,.319);
+    ball(hide,0,.479,-.514,.188,.161,.267,.12);ball(black,0,.484,-.645,.126,.096,.091);
+    for(let j of [-1,1]){
+     ball(hide,j*.159,.689,-.303,.124,.239,.058,-.28,0,-j*.75);
+     ball(black,j*.112,.575,-.436,.05,.052,.045);
+     if(i===0||i===4){
+      rod(0x71482b,j*.08,.64,-.29,j*.23,1.026,-.13,.039);
+      rod(0x815533,j*.145,.838,-.21,j*.215,.963,-.371,.031);
+      rod(0x815533,j*.208,.959,-.16,j*.31,1.15,-.205,.026)
+     }
+    }
+   });
+   let legs=[];
+   for(let side of [-1,1])for(let front of [-1,1]){
+    let leg=group(body,.135*side,.82,.351*front);legs.push(leg);
+    rigid(leg,()=>{rod(hide,0,0,0,0,-.391,-.067*front,.108);rod(0x70412b,0,-.391,-.067*front,0,-.777,0,.064);ball(black,0,-.77,-.022,.081,.095,.137)})
+   }
+   body.add(model(()=>shadow(0,0,1.21,2.14,.048)));
+   let home=V2(D.x+[-3,2,11,6,-11,-14,14][i],D.z+[D.d/2-3,D.d/2-4,-4,4,6,-6,10][i]);
+   setLocal(body,home,.064);
+   deer.push({body,neck,legs,home,u:i*2.21,rot:i*.78})
+  }
+ }
+ function animalTime(dt){
+  for(let [i,d] of deer.entries()){
+   let {body,neck,legs,home}=d,alert=active()&&(dist(actor,body.position)<10||moment==='deer');
+   let going=!alert&&sin(time*.53+i*1.4)>.21;d.u+=dt*(going?.34:0);
+   body.position.x=home.x+cos(d.u)*2.41;body.position.z=home.z+sin(d.u)*1.57;
+   let target=alert?towards(body.position,actor):atan2(cos(d.u)*1.57,-sin(d.u)*2.41);
+   d.rot+=ang(target-d.rot)*min(1,dt*(alert?2.3:.9));body.rotation.y=-pi/2-d.rot;
+   neck.rotation.order='YXZ';
+   neck.rotation.x=mix(neck.rotation.x,alert?.19:going?-.22:-1.817+.13*sin(time*3+i),min(1,dt*3));
+   neck.rotation.y=clamp(ang(d.rot-target),-.83,.83)+.074*sin(time*2+i);
+   for(let [k,leg] of legs.entries())leg.rotation.x=going?.36*sin(d.u*17+(k===1||k===2?pi:0)):0
+  }
+ }
+ const reflectCam=new T.PerspectiveCamera(),mirror=new T.WebGLRenderTarget(touch?256:512,touch?192:384,{depthBuffer:true});
+ const lakeMat=new T.ShaderMaterial({uniforms:{clock:skyU.clock,skyTint:skyU.topC,reflection:{value:mirror.texture},sunDir:skyU.dir},
+ vertexShader:`varying vec3 pos;varying vec2 disk;varying vec4 clip;
+ void main(){disk=position.xy;vec4 w=modelMatrix*vec4(position,1.);pos=w.xyz;gl_Position=clip=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:noiseGL+`varying vec3 pos;varying vec2 disk;varying vec4 clip;
+ uniform sampler2D reflection;uniform vec3 skyTint,sunDir;uniform float clock;
+ void main(){
+  vec2 uv=clip.xy/clip.w*.5+.5,p=pos.xz;
+  vec2 n=vec2(fb(p*vec2(.97,4.)+vec2(clock*.38,clock*.19)),fb(p*vec2(3.2,.73)-clock*.23))-.46;
+  vec3 normal=normalize(vec3(n.x*.31,1.,n.y*.26)),eye=normalize(cameraPosition-pos),r=reflect(-eye,normal);
+  vec3 reflectedColor=texture2D(reflection,clamp(vec2(uv.x,1.-uv.y)+vec2(.019,.047)*n,vec2(.002),vec2(.998))).rgb;
+  float fresnel=pow(1.-max(dot(eye,normal),0.),3.);
+  vec3 tint=mix(vec3(.017,.125,.129),vec3(.099,.27,.213),fb(.31*p));
+  vec3 col=mix(tint,reflectedColor*.89+skyTint*.105,.32+.58*fresnel);
+  col+=pow(max(0.,dot(r,sunDir)),182.)*vec3(1.,.8,.5)*1.6;
+  col+=vec3(.18,.21,.12)*smoothstep(.946,1.,length(disk))*(.26+fb(p*3.+clock*.19));
+  gl_FragColor=vec4(col,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+ }`});
+ function lake(){
+  water=new T.Mesh(new T.CircleGeometry(1,112),lakeMat);
+  water.rotation.x=-pi/2;water.scale.set(W.rx,W.rz,1);setLocal(water,W,.093);garden.add(water);
+  for(let i=0;i<197;i++){
+   let t=i*2*pi/197;rock(pick([0xb5a278,0x8b8367,0x877153]),W.x+W.rx*cos(t),.082,W.z+W.rz*sin(t),1.34,rnd(.21,.5),1.14,.14,t,.13)
+  }
+  for(let i=0;i<33;i++)box(i%2?oak:0xa3653b,W.x-10,.218,W.z-W.rz-2+i*.27,2.41,.144,.252);
+  for(let j of [-1,1])for(let n=0;n<=4;n++)tube(bark,W.x-10+j*1.11,.32,W.z-W.rz-1.9+n*2,.179,1.08,.179);
+  parkBench(seat.x,seat.z);parkSign(seat.x+4,seat.z-.25,'BOATING LAKE',pi);
+  for(let i=0;i<2;i++){
+   let g=group(garden);boats.push(g);
+   rigid(g,()=>{
+    for(let j of [-1,1]){
+     ball(i?0xec5346:0x2aa0d4,.82*j,.14,0,.43,.594,3.8);
+     box(cream,j*.41,.49,.24,.685,.167,.92);
+     box(i?teal:red,j*.41,.819,.61,.711,.61,.19,.196);
+     for(let k of [-1,1])tube(steel,.861*j,.91,k*.886,.051,1.43,.051)
+    }
+    box(white,0,.234,0,1.72,.245,2.91);
+    for(let k=-3;k<=3;k++)box(k%2?cream:amber,k*.286,1.65,0,.293,.118,2.69);
+    part('ring',iron,0,.74,-.57,.51,.52,.41,.34)
+   })
+  }
+ }
+ function reflectLake(){
+  if(!active()||!water.visible||dist(actor,W)>69||elapsed-reflected<(touch?.12:.06))return;
+  reflected=elapsed;
+  let look=camera.getWorldDirection(new V());look.y*=-1;
+  reflectCam.copy(camera);reflectCam.position.y=.186-camera.position.y;
+  reflectCam.lookAt(reflectCam.position.clone().add(look));
+  water.visible=ground.visible=lawn.visible=false;
+  const hidden=world.children.filter(o=>o.visible&&o.userData.strip);
+  for(let o of hidden)o.visible=false;
+  let auto=renderer.shadowMap.autoUpdate,need=renderer.shadowMap.needsUpdate;
+  renderer.shadowMap.autoUpdate=renderer.shadowMap.needsUpdate=false;
+  sky.position.copy(reflectCam.position);renderer.setRenderTarget(mirror);renderer.render(scene,reflectCam);renderer.setRenderTarget(null);
+  renderer.shadowMap.autoUpdate=auto;renderer.shadowMap.needsUpdate=need;
+  sky.position.copy(camera.position);water.visible=ground.visible=lawn.visible=true;
+  for(let o of hidden)o.visible=true
+ }
+
+ function visitor(woman){
+  let base=group(garden),body=group(base),neck=group(body,0,1.461,-.022),legs=[],arms=[];
+  let skinTone=woman?0xbd7147:0xaf6037,hair=0x211a1c,shirt=woman?0xc33449:jacket;
+  base.scale.setScalar(woman?.953:1.04);
+  rigid(body,()=>{
+   ball(woman?0xd24049:denim,0,.92,.015,.405,.297,.313);
+   ball(shirt,0,1.177,0,woman?.399:.487,.594,.32);
+   ball(shirt,0,1.344,-.009,woman?.428:.538,.261,.293);
+   tube(skinTone,0,1.478,0,.151,.171,.158);
+   if(woman){
+    part('spar',shirt,0,1.034,0,.474,.459,.356);
+    tube(gold,0,.814,0,.462,.025,.349);
+    for(let j=0;j<3;j++)rod(0xffbc4a,-.163+j*.019,1.413,-.099,.172,1.041+j*.042,-.127,.045);
+    rod(0xffad33,.16,1.413,.109,-.166,1.068,.123,.071);
+    ball(0xae4527,.198,.99,.028,.172,.228,.216);
+    for(let j of [-1,1])rod(gold,j*.12,1.445,-.094,0,1.265,-.16,.012)
+   }else{
+    box(jacket,0,1.156,.016,.395,.43,.277);tube(0x121319,0,1.429,0,.239,.118,.239);
+    rod(trim,0,1.44,-.138,0,.984,-.133,.016);
+    for(let j of [-1,1]){
+     rod(red,0,1.284,.16,.217*j,1.373,.104,.027);
+     box(0x2a4059,j*.104,.901,.164,.134,.125,.021)
+    }
+   }
+  });
+  rigid(neck,()=>{
+   ball(skinTone,0,.158,-.022,.303,.376,.315);ball(skinTone,0,.106,-.052,.254,.246,.267);
+   ball(hair,0,.272,.003,.336,.204,.346);
+   for(let j of [-1,1]){
+    ball(hair,j*.131,.235,.042,.084,.204,.2);
+    ball(skinTone,j*.143,.135,-.008,.048,.077,.044);
+    ball(white,j*.059,.17,-.166,.061,.029,.017);ball(black,j*.058,.17,-.177,.026,.027,.013);
+    ball(white,j*.055,.176,-.183,.008,.008,.005);
+    rod(hair,j*.032,.203,-.177,j*.088,.206,-.151,.014);
+    if(woman){
+     ball(gold,j*.154,.072,-.017,.031,.061,.035);
+     ball(hair,j*.129,.039,.118,.117,.476,.201,.12);
+     rod(0x941f30,0,.078,-.181,j*.048,.089,-.17,.013)
+    }else ball(hair,j*.031,.106,-.183,.077,.029,.026,0,0,j*.17)
+   }
+   ball(skinTone,0,.134,-.175,.041,.067,.055);
+   if(woman){ball(hair,0,.047,.134,.32,.593,.174,.16);ball(red,0,.211,-.172,.017,.017,.014)}
+   else{ball(hair,0,.194,.093,.289,.241,.168);ball(hair,.047,.316,-.093,.257,.144,.207,.18,0,.14)}
+  });
+  for(let side of [-1,1]){
+   let thigh=group(body,.109*side,.893,0),knee=group(thigh,0,-.42,0),pants=woman?0x152848:denim;
+   rigid(thigh,()=>{tube(pants,0,-.211,0,.172,.421,.189);ball(pants,0,-.41,0,.161,.169,.176)});
+   rigid(knee,()=>{part('spar',pants,0,-.191,0,.153,.39,.163);ball(woman?cream:leather,0,-.388,-.053,.151,.141,.281);box(tyre,0,-.444,-.047,.143,.044,.271)});
+   legs.push({side,thigh,knee});
+   let shoulder=group(body,side*(woman?.204:.244),1.35,0),elbow=group(shoulder,0,-.291,0);
+   rigid(shoulder,()=>{ball(shirt,0,0,0,.147,.147,.158);tube(shirt,0,-.15,0,.132,.298,.143);if(!woman)box(red,side*.066,-.145,0,.013,.211,.042)});
+   rigid(elbow,()=>{
+    let c=woman?skinTone:shirt;ball(c,0,0,0,.121,.122,.126);tube(c,0,-.131,0,.105,.267,.113);
+    tube(woman?gold:tyre,0,-.245,0,.111,.048,.114);
+    ball(skinTone,0,-.319,0,.097,.161,.112)
+   });
+   arms.push({shoulder,elbow,side})
+  }
+  let shade=model(()=>shadow(0,0,1.06,.84,.018));base.add(shade);
+  return {base,body,neck,arms,legs,woman}
+ }
+ const down=new V(0,-1,0);
+ function gesture(v,t,walk,link=false,wave=false,pointing=false,sit=false){
+  let {body,neck,arms,legs,woman}=v;
+  body.position.y=sit?-.34:.024*abs(sin(t))*walk;
+  body.rotation.z=sin(t)*walk*.034;body.rotation.x=sit?-.08:-.04*walk;
+  neck.rotation.y=wave?.19*sin(time*2):link?(woman?1:-1)*(.13+.22*cos(time*1.1)):.12*sin(time*2);
+  neck.rotation.x=wave?.062*sin(time*5):.026*cos(time*1.9);
+  for(let {side,thigh,knee} of legs){
+   let stride=side*sin(t);
+   thigh.rotation.x=sit?1.511:walk*(.5*stride+.18);
+   knee.rotation.x=sit?-1.43:-walk*(.14+.59*max(0,-side*cos(t)));
+  }
+  for(let {side,shoulder,elbow} of arms){
+   let inner=side===(woman?-1:1);
+   shoulder.rotation.set(sit?.42:-side*.39*sin(t)*walk,.01,.128*side);
+   elbow.rotation.set(sit?.88:.18,0,0);
+   if(inner&&link){
+    // Two-bone inverse kinematics. Both palm centres share a world-space goal.
+    let target=new V(actor.x,(sit?.717:.942)+.036*sin(t)*walk,actor.z);
+    target.x+=cos(a)*(sit?.209:.066);target.z+=sin(a)*(sit?.209:.066);
+    body.worldToLocal(garden.localToWorld(target));target.sub(shoulder.position);
+    let len=min(.609,target.length()),dir=target.normalize(),f=new V(0,0,1);
+    f.addScaledVector(dir,-dir.dot(f)).normalize();
+    let proj=(.291**2+len*len-.319**2)/(2*len),joint=dir.clone().multiplyScalar(proj).addScaledVector(f,sqrt(max(0,.291**2-proj*proj)));
+    shoulder.quaternion.setFromUnitVectors(down,joint.clone().normalize());
+    elbow.quaternion.setFromUnitVectors(down,dir.multiplyScalar(len).sub(joint).normalize().applyQuaternion(shoulder.quaternion.clone().invert()));
+   }else if(wave&&side===1){
+    shoulder.rotation.set(.34,0,1.39);elbow.rotation.set(.32,0,1.49+sin(time*9)*.56)
+   }else if(pointing&&!inner){
+    shoulder.rotation.set(1.47,0,side*.31);elbow.rotation.x=.26
+   }
+  }
+ }
+ function place(v,p,yaw,rise=.07){setLocal(v.base,p,rise);v.base.rotation.y=-pi/2-yaw}
+ function pair(walk=0){
+  for(let v of [guy,lady]){
+   let i=v.woman?1:-1;
+   let pos=V2(actor.x-sin(a)*i*.435,actor.z+cos(a)*i*.435);
+   let h=abs(pos.x-W.x+10)<1.24&&pos.z>W.z-W.rz-2&&pos.z<W.z-W.rz+7?.28:.071;
+   place(v,pos,a,h);
+   gesture(v,step,walk,true,false,moment==='deer',moment==='bench')
+  }
+ }
+ function isInside(p){return p.x>B.minX-2.1&&p.x<B.maxX+4&&p.z>B.minZ-3&&p.z<B.maxZ+3}
+ function build(){
+  dx=679.6*(scale-1);dz=-1996.6*(scale-1);solid=[];trees=[];paths=[];gate=[];deer=[];boats=[];swings=[];hearts=[];
+  garden=group(world,dx,0,dz);
+  lawn=new T.Mesh(new T.PlaneGeometry(B.maxX-B.minX+2,B.maxZ-B.minZ+2),grassMat);
+  lawn.rotation.x=-pi/2;lawn.position.set((B.minX+B.maxX)*.5,.013,(B.minZ+B.maxZ)*.5);lawn.receiveShadow=true;garden.add(lawn);
+  at(dx,0,dz,0,()=>{entrance();offices();tower();playground();herd();lake();trailsAndGarden()});
+  guy=visitor(false);lady=visitor(true);guy.base.visible=false;place(lady,F,pi);
+  for(let i=0;i<11;i++){
+   let o=new T.Sprite(new T.SpriteMaterial({map:heartMap,transparent:true,depthWrite:false}));
+   garden.add(o);o.visible=false;hearts.push(o)
+  }
+ }
+ function clearPlot(x,z){
+  let u=x-679.6*(scale-1),v=z+1996.6*(scale-1);
+  return isInside({x:u,z:v})||[L.rangeOffice,L.restHouse,L.forestOffice].some(o=>abs(u-o.x)<11&&abs(v-o.z)<11)
+ }
+ function animate(dt){
+  let range=dist(localP(bike.position),A);
+  garden.visible=active()||range<270;
+  if(!garden.visible)return;
+  if(!active()){place(lady,F,pi);gesture(lady,0,0,false,range<12)}
+  let focus=active()?actor:localP(bike.position);
+  let animals=dist(focus,D)<72;for(let d of deer)d.body.visible=animals;
+  if(animals)animalTime(dt);
+  for(let [i,b] of boats.entries()){
+   let t=time*.155+pi*i;
+   b.position.set(W.x+sin(t)*13,.165+.039*sin(time*2+i),W.z+cos(t)*7);
+   b.rotation.set(.033*sin(time*2),-t+pi/2,.053*cos(time*1.73+i))
+  }
+  swings.forEach((o,i)=>o.rotation.x=.279*sin(time*1.79+i*2));
+  let want=['PARKING','COUPLE_WALK_MODE','WALK_BACK','BYE'].includes(state);
+  opening=clamp(opening+(want?1:-1)*dt*.79);for(let g of gate)g.pivot.rotation.y=-g.j*ease(opening)*1.54;
+  if(!active())return;
+  let heartMode=(walking()&&moment!=='deer'||state==='PARKING'&&phase>4||state==='BYE');
+  if(heartMode&&time>nextHeart){
+   nextHeart=time+(moment?.243:1.64);
+   let o=hearts.find(o=>!o.visible);
+   if(o){o.visible=true;o.userData.t=0;setLocal(o,actor,1.89);o.userData.a=rnd(0,pi*2)}
+  }
+  for(let o of hearts)if(o.visible){
+   let t=o.userData.t+=dt;o.position.y+=dt*.69;o.position.x+=dt*.23*cos(o.userData.a+t);o.position.z+=dt*.28*sin(o.userData.a);
+   o.scale.setScalar(.21+.05*sin(t*6));o.material.opacity=clamp(1.5-t);if(t>=1.5)o.visible=false
+  }
+ }
+
+ function setState(next){
+  state=next;phase=0;keys={};clearHands();speed=0;
+  $('hud').classList.toggle('visiting',active());$('hud').classList.toggle('strolling',walking()||state==='WALK_BACK');
+  $('invitation').hidden=state!=='GREETING';$('parkBar').hidden=!(walking()||state==='WALK_BACK');
+  $('parkAction').hidden=$('parkTalk').hidden=$('parkNote').hidden=true;
+  mapLarge=false;$('hud').classList.remove('bigPark');$('yesPark').disabled=false; $('yesPark').querySelector('span').textContent='Yes — Visit Eco Park';
+  $('parkExit').textContent=state==='WALK_BACK'?'Skip to gate':'Return to bike';
+  $('map').style.cursor=active()?'default':'pointer';
+  for(let [key,txt] of Object.entries({KeyW:['Walk','Ride'],KeyS:['Turn back','Brake and reverse'],KeyA:['Turn left','Steer left'],KeyD:['Turn right','Steer right']})){
+   let el=document.querySelector('[data-key="'+key+'"]');el.title=txt[active()?0:1];el.setAttribute('aria-label',el.title)
+  }
+  if(!active()){$('parkMap').hidden=true;$('map').hidden=false}
+ }
+ function mount(on){
+  for(let o of riderBits)o.visible=on;head.visible=on;
+  beam.visible=cone.visible=on&&day===2
+ }
+ function resetPark(){
+  setState('BIKE_MODE');mount(true);cool=false;nextBird=0;moment='';choice='';turnBack=false;opening=0;
+  if(guy){guy.base.visible=false;place(lady,F,pi);for(let o of hearts)o.visible=false}
+ }
+ function chime(){
+  for(let [i,f] of [622,932,1244,1568].entries())tone(f,f,.99,.072,'sine',i*.116)
+ }
+ function ambience(){
+  if(active()){volume.gain.setTargetAtTime(0,audio.currentTime,.094);woodsGain.gain.setTargetAtTime(day===2?.34:0,audio.currentTime,.18)}
+  if((active()||dist(localP(bike.position),A)<48)&&time>nextBird){
+   nextBird=time+rnd(1.33,3.71);
+   let hz=rnd(1640,2880),level=day===2?.007:.034;
+   for(let j=0;j<3;j++){tone(hz,hz*1.54,.098,level,'sine',.19*j);tone(hz*1.54,hz*.94,.066,level*.76,'sine',.19*j+.088)}
+  }
+  return active()
+ }
+ function enter(){
+  if(!running||active()||clash||love||cool)return;
+  let p=localP(bike.position),r=dist(p,A);
+  if(r>18||abs(velocity)>3.3&&!(p.x>683.44&&abs(p.z-A.z)<7.7))return;
+  restoreGuide=guide;back=abs(cos(heading-near.a))<.55?towardGopali:cos(heading-near.a)<0;bikeStart=p;bikeAngle=heading;
+  guide=false;velocity=lean=steer=lift=bob=vy=0;toast=chat=0;mode=0;
+  choice='';a=0;actor=V2(join.x,join.z);score=0;earned.clear();brisk=false;step=0;
+  setState('GREETING');guy.base.visible=false;mount(true);
+  for(let e of effects)e.s.visible=false
+ }
+ function finish(no=false){
+  let oldBack=back;resetPark();cool=true;lighting(day);
+  bike.position.copy(worldP(no?bikeStart:P));heading=no?bikeAngle:ang(point(stops[4]).a+(oldBack?pi:0));
+  velocity=lean=lift=steer=bob=vy=0;bump=2.3;guide=restoreGuide;zoom=no?zoom:2;
+  head.rotation.y=0;locate();travelDirection();updatePose(0);view(true);
+  if(!no)message('Back on SH-5  •  '+(oldBack?'Gopali':'Kharagpur')+' ahead',2.5)
+ }
+ function answer(yes){
+  if(state!=='GREETING')return;
+  if(!yes){finish(true);return}
+  choice='yes';$('yesPark').disabled=true;$('yesPark').querySelector('span').textContent='Visiting together ♥';
+  if(phase>=5.8)beginPark()
+ }
+ function beginPark(){
+  setState('PARKING');chime();mount(true);
+  guy.base.visible=false;joinStart=V2(F.x-.62,F.z-.68)
+ }
+ function poseBike(p,h){
+  bike.position.copy(worldP(p));heading=h;bike.rotation.y=h;frame.rotation.set(0,0,0);frame.position.y=0
+ }
+ function goInside(){
+  setState('COUPLE_WALK_MODE');actor={...entry};a=0;step=0;
+  pair();notify('Welcome to Hijli','Walk down the palm avenue or take the garden loop.',4)
+ }
+ function notify(title,line,t=4){
+  momentT=t;$('parkNote').hidden=false;
+  $('noteTitle').textContent=title;$('noteText').textContent=line
+ }
+ function investigate(){
+  let w=actor,dx=abs(w.x-D.x)-D.w/2,dz=abs(w.z-D.z)-D.d/2;
+  if(hypot(max(0,dx),max(0,dz))<5.4)return 'deer';
+  if(dist(w,seat)<5.7)return 'bench';
+  if(dist(w,M)<12.7||abs(w.x-M.x)<14&&w.z>M.z&&w.z<M.z+16)return 'herbs';
+  if(dist(w,Z)<13.4||dist(w,V2(Z.x,Z.z-15))<10)return 'picnic';
+  if(dist(w,O)<8.4)return 'office';
+  if(dist(w,J)<10.8)return 'play';
+  if(dist(w,C)<6.9)return 'clock';
+  return ''
+ }
+ const actions={deer:'Watch deer',bench:'Sit together',herbs:'Explore herbs',picnic:'Share a picnic',office:'Read timings',play:'Watch swings',clock:'Clock tower'};
+ function interact(){
+  if(!walking())return;
+  if(moment){leaveMoment();return}
+  let k=investigate();if(!k)return;
+  if(!earned.has(k)){earned.add(k);score++;chime()}
+  moment=k;speed=0;attention=0;
+  if(k==='deer'){a=towards(actor,D);momentT=5.6}
+  if(k==='bench'){joinStart={...actor};actor={...seat};a=pi/2;momentT=Infinity}
+  const notes={
+   herbs:['Medicinal garden  •  +1 ♥','Tulsi, neem and aloe thrive in these sunlit beds.'],
+   picnic:['Picnic grove  •  +1 ♥','A little shade, two cups of cha and time together.'],
+   office:['Tickets ₹10  •  Parking ₹5','Tue–Sun 8:30 AM – 5:00 PM  |  Mon Closed'],
+   play:['Children’s garden','The swings are moving in the breeze.'],
+   clock:['Clock tower','Follow the loop north to the chital or south to the lake.']
+  };
+  $('parkNote').hidden=true;
+  if(notes[k])notify(notes[k][0].replace('  •  +1 ♥','')+'  •  ♥ '+score,notes[k][1],5)
+ }
+ function leaveMoment(){
+  if(moment==='bench')actor={...joinStart};
+  moment='';momentT=0;$('parkNote').hidden=true
+ }
+ // Find a clear walk to the entrance, then simplify straight, unobstructed segments.
+ function routeHome(from){
+  let w=B.maxX-B.minX+1,h=B.maxZ-B.minZ+1,N=w*h;
+  let prev=new Int32Array(N).fill(-1),q=new Int32Array(N),tail=0;
+  let ix=p=>Math.round(p.x-B.minX)+w*Math.round(p.z-B.minZ),pt=i=>V2(B.minX+i%w,B.minZ+floor(i/w));
+  let src=ix(from),dest=ix(join),best=src;
+  prev[src]=src;q[tail++]=src;
+  let valid=new Int8Array(N);
+  function free(i){if(i<0||i>=N)return false;if(!valid[i]){let p=pt(i);valid[i]=open(p.x,p.z,.52)?1:-1}return valid[i]===1}
+  for(let i=0;i<tail;i++){
+   let v=q[i];if(dist(pt(v),join)<dist(pt(best),join))best=v;
+   if(v===dest)break;
+   for(let n of [v-1,v-w,v+w,v+1]){
+    if(prev[n]!==-1||!free(n))continue;
+    prev[n]=v;q[tail++]=n
+   }
+  }
+  let way=[];
+  for(let i=best;i!==src;i=prev[i])way.push(pt(i));way.reverse();
+  let out=[],last=from;
+  for(let i=0;i<way.length;){
+   let j=min(way.length-1,i+18);
+   for(;j>i;j--){
+    let goal=way[j],n=Math.ceil(dist(last,goal)*3),ok=true;
+    for(let u=1;u<=n;u++){let p=lerp2(last,goal,u/n);if(!open(p.x,p.z,.51)){ok=false;break}}
+    if(ok)break
+   }
+   out.push(last=way[j]);i=j+1
+  }
+  return out
+ }
+ function homeward(){
+  if(state==='WALK_BACK'){farewell();return}
+  if(!walking())return;
+  leaveMoment();itinerary=routeHome(actor);
+  if(dist(actor,join)<3||!itinerary.length){farewell();return}
+  setState('WALK_BACK')
+ }
+ function farewell(){
+  leaveMoment();setState('BYE');actor={...join};a=pi;pair();chime()
+ }
+ function walk(dt){
+  if(moment){
+   attention+=dt;
+   if(momentT<=0||attention>.37&&(keys.KeyW||keys.KeyA||keys.KeyD||keys.KeyS))leaveMoment();
+   else{pair();return}
+  }
+  let left=keys.KeyA,right=keys.KeyD;
+  let turn=(right?1:0)-(left?1:0);
+  if(turn)turnBack=false;
+  if(turnBack!==false){
+   let d=ang(turnBack-a);a+=clamp(d,-dt*3.66,dt*3.66);
+   if(abs(d)<.03){turnBack=false;a=ang(a)}
+  }else a=ang(a+turn*dt*2.23);
+  speed=mix(speed,keys.KeyW&&!keys.KeyS&&turnBack===false?(brisk?3:1.6):0,1-Math.exp(-dt*8));
+  if(speed<.015)speed=0;
+  let old={...actor},x=actor.x+speed*dt*cos(a),z=actor.z+speed*dt*sin(a);
+  if(open(x,actor.z))actor.x=x;if(open(actor.x,z))actor.z=z;
+  let moved=dist(old,actor);step+=moved*4.55;pair(min(1,moved/max(.0001,dt)*.77));
+  if(actor.x<A.x-1&&abs(actor.z-A.z)<2.6)farewell()
+ }
+ function update(dt){
+  if(!active())return;
+  if(momentT>0){momentT-=dt;if(momentT<=0)$('parkNote').hidden=true}
+  phase+=dt;
+  let t=phase;
+  if(state==='GREETING'){
+   let target=V2(F.x-1.55,F.z-1.29),u=ease(t/.68);
+   let h=bikeAngle+ang(-pi/2-bikeAngle)*u;
+   poseBike(lerp2(bikeStart,target,u),h);
+   let fade=ease((t-3.6)/.78);place(lady,V2(F.x-fade*.62,F.z-fade*.68),-2.45);
+   gesture(lady,t*8,fade>0&&fade<1?.86:0,false,t<1.82);
+   head.rotation.y=-1.11*ease((t-1.4)/.47);
+   if(choice==='yes'&&t>=5.8)beginPark()
+  }else if(state==='PARKING'){
+   let u=ease(t/1.53),v=ease((t-1.52)/.79),h=back?pi:0;
+   poseBike(lerp2(V2(F.x-1.55,F.z-1.29),P,u),-pi/2+ang(h+pi/2)*u);
+   head.rotation.y*=.86;
+   if(t>=1.53){
+    mount(false);guy.base.visible=true;
+    let pos=lerp2(P,V2(P.x+1.21,P.z+1),v);
+    let here=V2(join.x,join.z-.435),f=ease((t-2.33)/2.88);
+    place(guy,lerp2(pos,here,f),mix(1.09,0,f),.07+.37*sin(v*pi));
+    gesture(guy,t*7,.93);place(lady,lerp2(joinStart,V2(join.x,join.z+.435),f),mix(-2.45,0,f));gesture(lady,t*7,.64)
+   }
+   if(t>=5.21){
+    let f=clamp((t-5.21)/3.34);actor=lerp2(join,entry,f);a=0;step=t*8;pair(1);if(f>=1)goInside()
+   }
+  }else if(walking())walk(dt);
+  else if(state==='WALK_BACK'){
+   let p=itinerary[0],d=dist(actor,p);
+   a=ang(a+clamp(ang(towards(actor,p)-a),-dt*5,dt*5));
+   actor=lerp2(actor,p,min(1,dt*3.42/max(.0001,d)));step+=dt*10;pair(.98);
+   if(d<.26)itinerary.shift();if(!itinerary.length||actor.x<A.x-1)farewell()
+  }else if(state==='BYE'){
+   let u=ease((t-.62)/2.77);
+   place(lady,lerp2(V2(join.x,join.z-.43),F,ease((t-.2)/1.55)),pi);gesture(lady,t*7,.1,false,t<3.7);
+   place(guy,lerp2(V2(join.x,join.z+.43),P,u),u<.06?-1.32:-2.14,.07+.28*sin(pi*ease((u-.87)/.13)));gesture(guy,t*7,u>0&&u<1?.94:0);
+   if(t>=3.4){guy.base.visible=false;mount(true)}
+   if(t>=4.12)finish()
+  }
+ }
+
+ let tracking=new V(),mapLarge=false;
+ function cameraPose(dt,snap){
+  let por=camera.aspect<.95,eye,look,transition=state==='GREETING'||state==='BYE'||state==='PARKING'&&phase<5.25;
+  if(transition){
+   let start=state==='GREETING',f=state==='BYE'?1:ease(phase/1.9);
+   let z=start?F.z-1.01:mix(F.z-.91,P.z+2.97,state==='BYE'?1:clamp(f-ease((phase-2.4)/3.1)));
+   let x=start?F.x-.88:mix(684,686,ease((phase-2.6)/2.7));
+   let establish=start?1-ease((phase-.24)/1.39):0;
+   if(start){eye=V2(x-(por?5.38:4.62)-2.58*establish,z+(por?1.29:1.6)-.84*establish);look=worldP(V2(x,z),(por?.94:.86)+establish*(por?.71:1.48))}
+   else{eye=V2(676.1,z+4.22);look=worldP(V2(x,z),1.08)}
+   desired.copy(worldP(eye,start?1.58+1.33*establish:3.41));camera.fov=por?72:start?51:54;
+  }else{
+   let angle=a,space=por?4.33:3.98;
+   if(moment==='bench')angle=pi/2-.43;
+   let x=actor.x-cos(angle)*space,z=actor.z-sin(angle)*space;
+   let high=moment==='bench'?1.97:2.12;
+   for(let s=.5;s<space;s+=.2){
+    let u=actor.x-cos(angle)*s,v=actor.z-sin(angle)*s;
+    if(trees.some(o=>hypot(u-o.x,v-o.z)<.52)||abs(u-M.x)<8.2&&abs(v-M.z)<5.1||abs(u-O.x)<4.8&&abs(v-O.z)<2.88||abs(u-C.x)<3.43&&abs(v-C.z)<3.43){
+     space=max(1.11,s-.49);x=actor.x-cos(angle)*space;z=actor.z-sin(angle)*space;high=2.33;break
+    }
+   }
+   let deerView=moment==='deer'?ease(attention/1.5):0;
+   if(deerView){
+    x+=deerView*(cos(a)*(space-1.04)-sin(a)*1.12);z+=deerView*(sin(a)*(space-1.04)+cos(a)*1.12);high+=.61*deerView
+   }
+   desired.copy(worldP(V2(x,z),high+.017*sin(step*2)));look=worldP(V2(actor.x+cos(angle)*2.36,actor.z+sin(angle)*2.36),moment==='bench'?.93:1.35);
+   camera.fov=(por?73:58)-deerView*13;
+   if(deerView){
+    let nearest=deer.reduce((l,r)=>dist(l.body.position,actor)<dist(r.body.position,actor)?l:r);
+    look.lerp(worldP(nearest.body.position,1.24),deerView)
+   }
+  }
+  let blend=snap||phase<.024&&state==='GREETING'?1:1-Math.exp(-dt*(transition?5:8.4));
+  if(phase<.14&&state==='GREETING')blend=1;
+  tracking.lerp(look,blend);aim.copy(tracking);camera.position.lerp(desired,blend);
+  return worldP(actor)
+ }
+ function light(){
+  let night=day===2;beam.visible=cone.visible=night&&head.visible;
+  scene.fog.density=night?.012:.0063;hemi.intensity=night?1.19:day===1?1.77:1.94;sun.intensity=night?.78:day===1?2.19:2.14;
+  scene.fog.color.set([0xcce2eb,0xffd4a2,0x253048][day]);skyU.topC.value.set([0x489ddc,0x718fba,0x071631][day]);
+  rayCloud.visible=false;forestNight=0;gnats.visible=night;
+  if(night){gnats.material.uniforms.alpha.value=.83;gnats.position.copy(worldP(actor))}
+ }
+ function map(){
+  let c=$('parkMap').getContext('2d'),w=c.canvas.width,h=c.canvas.height;
+  const px=x=>22+(x-B.minX)*(w-44)/(B.maxX-B.minX),py=z=>24+(z-B.minZ)*(h-48)/(B.maxZ-B.minZ);
+  c.fillStyle='#13372e';c.fillRect(0,0,w,h);
+  c.fillStyle='#24523c';c.fillRect(20,19,w-40,h-38);
+  c.lineWidth=6;c.lineJoin='round';c.strokeStyle='#e6b26c';
+  for(let path of paths){c.beginPath();for(let v of path)c.lineTo(px(v.x),py(v.z));c.stroke()}
+  c.fillStyle='#438362';c.fillRect(px(D.x-D.w/2),py(D.z-D.d/2),px(B.minX+D.w)-22,py(B.minZ+D.d)-24);
+  c.fillStyle='#2aa7bc';c.beginPath();c.ellipse(px(W.x),py(W.z),px(W.x+W.rx)-px(W.x),py(W.z+W.rz)-py(W.z),0,0,pi*2);c.fill();
+  if(state==='WALK_BACK'){
+   c.strokeStyle='#fff7cf';c.lineWidth=4;c.beginPath();c.moveTo(px(actor.x),py(actor.z));
+   for(let p of itinerary)c.lineTo(px(p.x),py(p.z));c.stroke()
+  }
+  c.textAlign='center';c.textBaseline='middle';
+  for(let [p,icon,label] of [[A,'↩','Exit'],[O,'🎟','Office'],[M,'🌿','Herbs'],[D,'🦌','Deer'],[W,'🚣','Lake'],[J,'🛝','Play'],[Z,'🌳','Picnic'],[C,'🕒','Clock']]){
+   let x=px(p.x),y=py(p.z);c.beginPath();c.arc(x,y,21,0,pi*2);c.fillStyle='#0b2423';c.fill();
+   c.fillStyle='#fff8dd';c.font='29px Arial';c.fillText(icon,x,y);
+   if(mapLarge){c.font='bold 16px Arial';c.fillText(label,x,y+31)}
+  }
+  c.save();c.translate(px(actor.x),py(actor.z));c.rotate(a);c.beginPath();c.moveTo(24,0);c.lineTo(-14,-15);c.lineTo(-7,0);c.lineTo(-14,15);c.closePath();c.fillStyle='#ffe544';c.strokeStyle='#152227';c.lineWidth=5;c.stroke();c.fill();c.restore()
+ }
+ function speak(text,pos,h){
+  let el=$('parkTalk');el.textContent=text;
+  bubble('parkTalk',pos,h,!!text);
+  if(!text)return;
+  el.hidden=false;
+  let pad=el.offsetHeight+16;
+  el.style.top=clamp(parseFloat(el.style.top),pad+(innerWidth<570?42:8),innerHeight-56)+'px'
+ }
+ function showUI(){
+  if(!active())return;
+  for(let k of ['hi','say','hearts','toast','milk'])$(k).hidden=true;
+  let visitorPos=worldP(actor);
+  $('zone').textContent=state==='WALK_BACK'?'Returning to gate':moment==='bench'?'Boating Lake':'Hijli Eco Park';
+  $('coords').textContent=(brisk?'Brisk walk':'Stroll')+'   •   ♥ '+score;
+  $('destination').textContent='GATE';$('left').textContent=Math.round(dist(actor,A))+' m';
+  $('map').hidden=true;$('parkMap').hidden=false;
+  if(walking()||state==='WALK_BACK')map();
+  $('pace').textContent=brisk?'Brisk · 3 m/s':'Stroll · 1.6 m/s';
+  context=walking()?investigate():'';
+  $('parkAction').hidden=!walking()||!context&&!moment;
+  $('parkAction').textContent=(touch?'':'E  ·  ')+(moment?'Continue walk':actions[context]||'');
+  let talk='',where=visitorPos,height=2.19;
+  if(state==='GREETING'){
+   let heroTurn=phase>=1.8&&phase<3.6;
+   talk=phase<1.8?'Hello babes':heroTurn?'Hi sweetheart':'Shall we together go to park and spend some special moments?';
+   where=heroTurn?bike.position:lady.base.getWorldPosition(new V());height=heroTurn?2.01:1.84
+  }else if(state==='BYE'){talk=phase<2?'Come back soon!':'See you, sweetheart!';where=phase<2?lady.base.getWorldPosition(new V()):bike.position}
+  else if(moment==='deer'&&attention<1.86)talk='Look, that little one is watching us!';
+  else if(moment==='bench'&&attention<3)talk='I could stay here with you all day.';
+  speak(talk,where,height)
+ }
+ function consume(k){
+  if(!running||!active())return false;
+  if(state==='GREETING'){
+   if(k==='KeyY'||k==='Enter')answer(true);
+   if(k==='KeyN'||k==='Escape')answer(false);
+   return k!=='KeyM'
+  }
+  if(k==='Escape'||k==='KeyM'||k==='KeyN')return false;
+  if(k==='KeyB'||k==='Backspace')homeward();
+  if(walking()){
+   if(['ShiftLeft','ShiftRight','Space'].includes(k))brisk=!brisk;
+   if(k==='KeyE'||k==='KeyH')interact();
+   if(k==='KeyS')turnBack=ang(a+pi)
+  }
+  return true
+ }
+ function bind(){
+  $('yesPark').onclick=()=>answer(true);$('noPark').onclick=()=>answer(false);
+  $('parkAction').onclick=interact;$('parkExit').onclick=homeward;$('pace').onclick=()=>brisk=!brisk;
+  $('nav').onclick=()=>{
+   if(walking()){mapLarge=!mapLarge;$('hud').classList.toggle('bigPark',mapLarge)}
+   else if(!active())zoom=(zoom+1)%3
+  };
+  let b=document.createElement('button');b.innerHTML='<span>♥</span>Hijli Eco Park · Visit';b.id='visitPark';
+  b.onclick=()=>{begin(stops[4]);enter()};$('stops').prepend(b)
+ }
+ function check(){
+  let d=dist(localP(bike.position),A);if(d>29)cool=false;
+  if(d<18.00001)enter()
+ }
+ function lane(s,k,dir){
+  if(dir>0)return k;
+  let d=abs(s-stops[4]);
+  return mix(.31,k,ease((d-10)/19))
+ }
+ return {build,active,walking,clearPlot,enter,check,reset:resetPark,update,animate,showUI,consume,cameraPose,light,bind,reflectLake,lane,ambience,
+ get mode(){return state},get position(){return {...actor}},get count(){return score},get velocity(){return speed},get waypoint(){return context}}
+})();
+
+park.bind();build();labels();lighting(1);reset();resume();
 let last=performance.now();
 function tick(now){
  let dt=min(.08,max(0,(now-last)/1000));last=now;elapsed+=dt;
  if(running||!started){
  if(running){
  time+=dt;love=max(0,love-dt);toast-=dt;shake-=dt;bump-=dt;chat-=dt;
+ if(park.active())park.update(dt);
+ else{
  updateVoice();let n=Math.ceil(dt*90);for(let j=0;j<n;j++)move(dt/n);
- updatePose(dt);animateRail(dt);trailTraffic(dt)
+ updatePose(dt);animateRail(dt);trailTraffic(dt);park.check()
  }
- agents(dt);view(false,dt);sound(dt,running?hud():0);
+ park.animate(dt)
+ }
+ agents(dt);view(false,dt);sound(dt,running&&!park.active()?hud():0);
+ if(park.active()){park.showUI();park.reflectLake()}
  renderer.render(scene,camera);adaptPhone(dt)
  }
  requestAnimationFrame(tick)
